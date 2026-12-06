@@ -9,46 +9,46 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
+    if (window.tailwind) {
+      window.tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            }
           }
         }
-      }
+      };
     }
   </script>
   <style>
-    /* Плавные переходы и скроллбары */
+    /* Резервные и базовые стили, чтобы интерфейс корректно отображался мгновенно */
+    * { box-sizing: border-box; }
     body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
       font-feature-settings: "cv02", "cv03", "cv04", "cv11";
       -webkit-font-smoothing: antialiased;
     }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    html.dark body {
+      background-color: #0B0F17;
+      color: #F1F5F9;
     }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.35);
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(148, 163, 184, 0.55);
-    }
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
+    .hidden { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
   </style>
 </head>
 <body class="bg-[#F8FAFC] text-[#0F172A] dark:bg-[#0B0F17] dark:text-[#F1F5F9] min-h-screen transition-colors duration-150">
 
-  <!-- Уведомления (Toast) вместо alert() -->
+  <!-- Уведомления (Toast) -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Верхняя навигационная панель -->
@@ -73,14 +73,14 @@
 
         <!-- Переключатель предметов: Биология / Химия -->
         <div class="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800" role="tablist" aria-label="Выбор предмета">
-          <button onclick="switchSubject('biology')" id="subj-btn-biology"
-            class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 shadow-xs">
+          <button type="button" onclick="switchSubject('biology')" id="subj-btn-biology"
+            class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 shadow-sm">
             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
             <span>Биология</span>
           </button>
-          <button onclick="switchSubject('chemistry')" id="subj-btn-chemistry"
+          <button type="button" onclick="switchSubject('chemistry')" id="subj-btn-chemistry"
             class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
-            <span class="w-2 h-2 rounded-full bg-indigo-500 opacity-60" id="subj-dot-chemistry"></span>
+            <span class="w-2 h-2 rounded-full bg-indigo-500 opacity-75"></span>
             <span>Химия</span>
           </button>
         </div>
@@ -88,8 +88,7 @@
 
       <!-- Правая часть: Быстрые действия в шапке -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <!-- Серия дней компактно -->
-        <button onclick="markTodayActive(true)" id="header-streak-btn" title="Нажмите, чтобы отметить сегодняшнее занятие"
+        <button type="button" onclick="markTodayActive(true)" id="header-streak-btn" title="Нажмите, чтобы отметить сегодняшнее занятие"
           class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700">
           <svg id="streak-flame-icon" class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12.95 2.45a.75.75 0 0 0-1.26-.15c-1.73 2.09-3.94 4.82-5.13 7.51-.84 1.88-1.15 3.74-.74 5.56.66 2.94 3.16 5.13 6.18 5.13 3.45 0 6.25-2.8 6.25-6.25 0-2.16-.96-4.14-2.29-5.85-.86-1.1-1.82-2.12-2.61-2.96l-.4-.43v-2.56Z"/>
@@ -98,27 +97,24 @@
           <span class="hidden lg:inline text-slate-500 dark:text-slate-400">дн.</span>
         </button>
 
-        <!-- Кнопка случайной темы на повторение -->
-        <button onclick="pickRandomReviewTopic()" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+        <button type="button" onclick="pickRandomReviewTopic()" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
           <svg id="random-btn-icon" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
           <span>Повторить тему</span>
         </button>
 
-        <!-- Экспорт / Импорт / Настройки -->
-        <button onclick="openDataModal()" title="Управление данными (Экспорт / Импорт / Сброс)" class="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+        <button type="button" onclick="openDataModal()" title="Управление данными (Экспорт / Импорт / Сброс)" class="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
           </svg>
         </button>
 
-        <!-- Переключатель темы -->
-        <button onclick="toggleTheme()" title="Сменить тему оформления" class="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-          <svg id="theme-icon-dark" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button type="button" onclick="toggleTheme()" title="Сменить тему оформления" class="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
           </svg>
-          <svg id="theme-icon-light" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
           </svg>
         </button>
@@ -131,9 +127,7 @@
 
     <!-- Мобильный подзаголовок активного предмета -->
     <div class="flex md:hidden items-center justify-between bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5">
-      <div class="flex items-center gap-2">
-        <span id="mobile-subject-title" class="text-sm font-semibold">ЕГЭ Биология 2026</span>
-      </div>
+      <span id="mobile-subject-title" class="text-sm font-semibold">ЕГЭ Биология 2026</span>
       <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
         Кодификатор ФИПИ
       </span>
@@ -151,7 +145,7 @@
         </div>
         <div class="mt-3 flex items-baseline gap-2">
           <span id="predicted-score" class="text-3xl sm:text-4xl font-bold font-mono tracking-tight tabular-nums text-slate-900 dark:text-white">0.0</span>
-          <span id="predicted-diff" class="text-xs font-mono text-slate-500 dark:text-slate-400">баллов</span>
+          <span class="text-xs font-mono text-slate-500 dark:text-slate-400">баллов</span>
         </div>
         <div class="mt-4">
           <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
@@ -168,7 +162,7 @@
       <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Целевой балл</span>
-          <button id="edit-target-btn" onclick="editTargetScore()" class="text-xs text-emerald-600 dark:text-emerald-400 hover:underline font-medium transition-colors">
+          <button type="button" id="edit-target-btn" onclick="editTargetScore()" class="text-xs text-emerald-600 dark:text-emerald-400 hover:underline font-medium transition-colors">
             Изменить
           </button>
         </div>
@@ -178,7 +172,7 @@
             <span class="text-xs text-slate-500 dark:text-slate-400">цель</span>
           </div>
           <span id="target-status-badge" class="text-xs font-mono font-medium px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-            −85.0 б.
+            Осталось 85.0 б.
           </span>
         </div>
         <div class="mt-4 text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between">
@@ -198,7 +192,7 @@
           <span class="text-sm text-slate-500 dark:text-slate-400">дней подряд</span>
         </div>
         <div class="mt-4">
-          <button id="checkin-btn" onclick="markTodayActive(true)" class="w-full py-1.5 px-3 rounded-lg text-xs font-medium transition-colors bg-emerald-600 hover:bg-emerald-700 text-white">
+          <button type="button" id="checkin-btn" onclick="markTodayActive(true)" class="w-full py-1.5 px-3 rounded-lg text-xs font-medium transition-colors bg-emerald-600 hover:bg-emerald-700 text-white">
             Отметить занятие сегодня
           </button>
         </div>
@@ -210,9 +204,7 @@
           <span class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Активность (4 нед.)</span>
           <span id="active-days-28" class="text-xs font-mono text-slate-500 dark:text-slate-400">0 / 28 дн.</span>
         </div>
-        <div id="heatmap-grid" class="mt-3 grid grid-cols-7 gap-1.5">
-          <!-- Заполняется через JS -->
-        </div>
+        <div id="heatmap-grid" class="mt-3 grid grid-cols-7 gap-1.5"></div>
         <div class="mt-3 flex items-center justify-between text-[11px] text-slate-400 dark:text-slate-500">
           <span>28 дней назад</span>
           <span>Сегодня</span>
@@ -220,20 +212,27 @@
       </div>
     </section>
 
-    <!-- Навигация по вкладкам раздела (Кодификатор тем / Пробники и аналитика) -->
+    <!-- Навигация по вкладкам раздела -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
-      <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-lg self-start border border-slate-200/70 dark:border-slate-800">
-        <button onclick="switchTab('topics')" id="tab-btn-topics" class="px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-all bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs">
+      <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-lg self-start border border-slate-200/70 dark:border-slate-800 overflow-x-auto max-w-full">
+        <button type="button" onclick="switchTab('topics')" id="tab-btn-topics"
+          class="px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-all whitespace-nowrap bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm">
           Кодификатор тем
         </button>
-        <button onclick="switchTab('mocks')" id="tab-btn-mocks" class="px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+        <button type="button" onclick="switchTab('mocks')" id="tab-btn-mocks"
+          class="px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-all whitespace-nowrap text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
           Пробники и динамика
-          <span id="mocks-count-badge" class="ml-1.5 px-1.5 py-0.2 text-[11px] font-mono rounded bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-300">0</span>
+          <span id="mocks-count-badge" class="ml-1.5 px-1.5 py-0.5 text-[11px] font-mono rounded bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-300">0</span>
+        </button>
+        <button type="button" onclick="switchTab('trivial')" id="tab-btn-trivial"
+          class="hidden px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-all whitespace-nowrap text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white items-center gap-1.5">
+          <span>Тривиальные названия</span>
+          <span id="trivial-count-badge" class="px-1.5 py-0.5 text-[11px] font-mono rounded bg-indigo-100 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300">0/95</span>
         </button>
       </div>
 
       <!-- Мобильная кнопка случайной темы -->
-      <button onclick="pickRandomReviewTopic()" class="sm:hidden flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200">
+      <button type="button" onclick="pickRandomReviewTopic()" class="sm:hidden flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200">
         <svg id="mobile-random-icon" class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
         </svg>
@@ -243,56 +242,43 @@
 
     <!-- ВКЛАДКА 1: КОДИФИКАТОР ТЕМ -->
     <div id="view-topics" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      
-      <!-- Левая колонка (8/12): Фильтры и список тем по разделам -->
       <div class="lg:col-span-8 space-y-4">
-        
-        <!-- Панель поиска и фильтров -->
         <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 flex flex-col sm:flex-row gap-3">
           <div class="relative flex-1">
             <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
-            <input type="text" id="topic-search" oninput="renderTopics()" placeholder="Поиск по темам (например: Митоз, Фотосинтез, Кровь...)"
+            <input type="text" id="topic-search" oninput="renderTopics()" placeholder="Поиск по темам..."
               class="w-full pl-9 pr-3 py-1.5 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:border-emerald-600 dark:focus:border-emerald-500 transition-colors" />
           </div>
           <div class="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0" id="status-filters">
-            <button onclick="setTopicFilter('all')" data-filter="all" class="filter-chip px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap bg-slate-900 text-white dark:bg-white dark:text-slate-900">
+            <button type="button" onclick="setTopicFilter('all')" data-filter="all" class="filter-chip px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap bg-slate-900 text-white dark:bg-white dark:text-slate-900">
               Все
             </button>
-            <button onclick="setTopicFilter('unstarted')" data-filter="unstarted" class="filter-chip px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <button type="button" onclick="setTopicFilter('unstarted')" data-filter="unstarted" class="filter-chip px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
               Не изучено
             </button>
-            <button onclick="setTopicFilter('review')" data-filter="review" class="filter-chip px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <button type="button" onclick="setTopicFilter('review')" data-filter="review" class="filter-chip px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
               Повторить (50%)
             </button>
-            <button onclick="setTopicFilter('mastered')" data-filter="mastered" class="filter-chip px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <button type="button" onclick="setTopicFilter('mastered')" data-filter="mastered" class="filter-chip px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
               Знаю (100%)
             </button>
           </div>
         </div>
 
-        <!-- Контейнер разделов кодификатора -->
-        <div id="sections-container" class="space-y-4">
-          <!-- Генерируется через JS -->
-        </div>
+        <div id="sections-container" class="space-y-4"></div>
       </div>
 
-      <!-- Правая колонка (4/12): Аналитика по разделам и Топ-темы по весу -->
       <aside class="lg:col-span-4 space-y-4">
-        
-        <!-- Прогресс по разделам ФИПИ -->
         <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5">
           <div class="flex items-center justify-between mb-4">
             <h2 class="text-sm font-semibold tracking-tight">Прогресс по разделам</h2>
             <span class="text-xs font-mono text-slate-400">Вес: 100 б.</span>
           </div>
-          <div id="section-stats-list" class="space-y-3.5">
-            <!-- Генерируется через JS -->
-          </div>
+          <div id="section-stats-list" class="space-y-3.5"></div>
         </div>
 
-        <!-- Блок "Топ-темы по весу" (максимальный прирост баллов) -->
         <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5">
           <div class="flex items-center justify-between mb-1">
             <h2 class="text-sm font-semibold tracking-tight">Точки быстрого роста</h2>
@@ -303,12 +289,9 @@
           <p class="text-xs text-slate-500 dark:text-slate-400 mb-3.5">
             Неизученные темы с наибольшим вкладом в итоговый балл ЕГЭ:
           </p>
-          <div id="high-yield-topics" class="space-y-2">
-            <!-- Генерируется через JS -->
-          </div>
+          <div id="high-yield-topics" class="space-y-2"></div>
         </div>
 
-        <!-- Легенда статусов -->
         <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-4 text-xs text-slate-500 dark:text-slate-400 space-y-2">
           <div class="font-medium text-slate-700 dark:text-slate-300">Как считается прогноз балла:</div>
           <div class="flex items-center gap-2">
@@ -330,8 +313,6 @@
     <!-- ВКЛАДКА 2: ПРОБНИКИ И ДИНАМИКА -->
     <div id="view-mocks" class="hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        
-        <!-- Форма добавления пробника (4/12) -->
         <div class="lg:col-span-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5">
           <h2 id="mock-form-title" class="text-sm font-semibold tracking-tight mb-4">Добавить результат пробника</h2>
           <form id="mock-form" onsubmit="addMockExam(event)" class="space-y-3.5">
@@ -363,7 +344,6 @@
               </div>
             </div>
 
-            <!-- Предпросмотр перевода баллов -->
             <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs">
               <span class="text-slate-500 dark:text-slate-400">Итоговый балл по шкале ЕГЭ:</span>
               <span id="mock-converted-preview" class="font-mono font-semibold text-emerald-600 dark:text-emerald-400">— / 100</span>
@@ -371,7 +351,7 @@
 
             <div>
               <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Заметки и ошибки (необязательно)</label>
-              <textarea id="mock-notes" rows="2" placeholder="Ошибся в 24 задании на цикл папоротника и в задаче на закон Харди-Вайнберга..."
+              <textarea id="mock-notes" rows="2" placeholder="Ошибся в 24 задании..."
                 class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:border-emerald-600"></textarea>
             </div>
 
@@ -381,10 +361,7 @@
           </form>
         </div>
 
-        <!-- График и история пробников (8/12) -->
         <div class="lg:col-span-8 space-y-4">
-          
-          <!-- Карточка с графиком прогресса -->
           <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
               <div>
@@ -402,35 +379,196 @@
                 </div>
               </div>
             </div>
-            
-            <div id="mock-chart-container" class="w-full h-56 relative">
-              <!-- SVG график генерируется через JS -->
-            </div>
+            <div id="mock-chart-container" class="w-full h-56 relative"></div>
           </div>
 
-          <!-- Таблица / список пробников -->
           <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
             <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <h3 class="text-sm font-semibold">История пробных вариантов</h3>
               <span id="mock-avg-badge" class="text-xs font-mono text-slate-500 dark:text-slate-400">Средний балл: —</span>
             </div>
-            <div id="mock-list-container" class="divide-y divide-slate-100 dark:divide-slate-800/80">
-              <!-- Генерируется через JS -->
+            <div id="mock-list-container" class="divide-y divide-slate-100 dark:divide-slate-800/80"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ВКЛАДКА 3 (ХИМИЯ): ТРИВИАЛЬНЫЕ НАЗВАНИЯ — ТРЕНАЖЁР НА 4 ВАРИАНТА И СПРАВОЧНИК -->
+    <div id="view-trivial" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Левая колонка (5/12): Интерактивный тренажёр на 4 варианта ответа -->
+        <div class="lg:col-span-5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4 lg:sticky lg:top-20">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+              <h2 class="text-sm font-semibold tracking-tight">Тренажёр запоминания</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="quiz-session-streak" class="text-xs font-mono px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/50 tabular-nums">
+                Серия: 0
+              </span>
             </div>
           </div>
 
+          <!-- Режимы направления вопроса -->
+          <div class="grid grid-cols-3 gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 text-[11px] font-medium">
+            <button type="button" onclick="setTrivialQuizMode('name_to_formula')" id="qmode-name_to_formula"
+              class="py-1.5 px-2 rounded-md transition-all bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 shadow-sm truncate">
+              Название → Формула
+            </button>
+            <button type="button" onclick="setTrivialQuizMode('formula_to_name')" id="qmode-formula_to_name"
+              class="py-1.5 px-2 rounded-md transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white truncate">
+              Формула → Название
+            </button>
+            <button type="button" onclick="setTrivialQuizMode('mix')" id="qmode-mix"
+              class="py-1.5 px-2 rounded-md transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white truncate">
+              Микс
+            </button>
+          </div>
+
+          <!-- Фильтры колоды для тренировки -->
+          <div class="space-y-2">
+            <select id="trivial-quiz-category" onchange="nextTrivialQuestion()"
+              class="w-full px-3 py-1.5 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:border-indigo-600">
+              <option value="all">Все разделы (95 веществ)</option>
+              <option value="salts">Соли и минералы (48)</option>
+              <option value="oxides_acids_gases">Оксиды, кислоты, гидриды и газы (20)</option>
+              <option value="organic">Органическая химия (27)</option>
+            </select>
+
+            <label class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 cursor-pointer select-none px-0.5">
+              <input type="checkbox" id="trivial-quiz-unlearned-only" onchange="nextTrivialQuestion()"
+                class="rounded border-slate-300 dark:border-slate-700 text-indigo-600 focus:ring-indigo-500" />
+              <span>Только неизученные и на повторении</span>
+            </label>
+          </div>
+
+          <!-- Карточка вопроса -->
+          <div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span id="quiz-q-category" class="text-[11px] font-mono px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 truncate">
+                Соли и минералы
+              </span>
+              <div class="inline-flex rounded-md bg-white dark:bg-slate-800 p-0.5 border border-slate-200/80 dark:border-slate-700 text-[10px] font-medium shrink-0">
+                <button type="button" onclick="setCurrentQuizItemStatus(0)" id="qst-0" class="px-1.5 py-0.5 rounded transition-colors">0%</button>
+                <button type="button" onclick="setCurrentQuizItemStatus(1)" id="qst-1" class="px-1.5 py-0.5 rounded transition-colors">Повт.</button>
+                <button type="button" onclick="setCurrentQuizItemStatus(2)" id="qst-2" class="px-1.5 py-0.5 rounded transition-colors">100%</button>
+              </div>
+            </div>
+
+            <div class="py-3 text-center">
+              <div id="quiz-q-prompt" class="text-xs text-slate-400 dark:text-slate-500 mb-1.5">Выберите химическую формулу:</div>
+              <div id="quiz-q-main" class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white leading-snug break-words">
+                Пищевая сода
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 варианта ответа -->
+          <div id="quiz-options-container" class="grid grid-cols-1 gap-2"></div>
+
+          <!-- Блок пояснения после ответа -->
+          <div id="quiz-feedback-box" class="hidden p-3.5 rounded-xl border text-xs space-y-2.5">
+            <div>
+              <div id="quiz-feedback-title" class="font-semibold mb-0.5">Верно!</div>
+              <div id="quiz-feedback-systematic" class="text-slate-700 dark:text-slate-200 font-medium"></div>
+            </div>
+            <p id="quiz-feedback-hint" class="text-slate-500 dark:text-slate-400 leading-relaxed"></p>
+            <button type="button" onclick="nextTrivialQuestion()"
+              class="w-full py-2 px-3 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors flex items-center justify-center gap-1.5">
+              <span>Следующий вопрос →</span>
+              <span class="font-mono text-[10px] opacity-80">[Enter]</span>
+            </button>
+          </div>
+
+          <div class="text-[11px] text-center text-slate-400 dark:text-slate-500">
+            Клавиши <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">1</kbd>–<kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">4</kbd> для ответа, <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Enter</kbd> — дальше
+          </div>
         </div>
+
+        <!-- Правая колонка (7/12): Полный справочник-трекер тривиальных названий (95 веществ) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-semibold tracking-tight">Справочник тривиальных названий ЕГЭ</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Отмечайте изученные вещества или скрывайте формулы для самопроверки</p>
+              </div>
+              <button type="button" onclick="toggleHideFormulas()" id="toggle-hide-formulas-btn"
+                class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-indigo-500 transition-colors">
+                <svg class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                <span id="hide-formulas-label">Скрыть формулы</span>
+              </button>
+            </div>
+
+            <!-- Шкала прогресса освоения -->
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="text-slate-500 dark:text-slate-400" id="trivial-progress-label">Изучено: 0 из 95</span>
+                <span class="font-mono font-semibold text-indigo-600 dark:text-indigo-400 tabular-nums" id="trivial-progress-percent">0%</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div id="trivial-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- Поиск и выбор категории -->
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <div class="relative flex-1">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input type="text" id="trivial-search" oninput="renderTrivialList()" placeholder="Поиск по названию, формуле или ИЮПАК (сода, купорос, CuSO4, толуол...)"
+                  class="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:border-indigo-600 dark:focus:border-indigo-500 transition-colors" />
+              </div>
+              <select id="trivial-cat-filter" onchange="renderTrivialList()"
+                class="px-2.5 py-1.5 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:border-indigo-600">
+                <option value="all">Все разделы</option>
+                <option value="salts">Соли и минералы</option>
+                <option value="oxides_acids_gases">Оксиды, кислоты, гидриды и газы</option>
+                <option value="organic">Органическая химия</option>
+              </select>
+            </div>
+
+            <!-- Чипы статуса изучения -->
+            <div class="flex items-center gap-1 overflow-x-auto pb-0.5">
+              <button type="button" onclick="setTrivialStatusFilter('all')" data-tfilter="all"
+                class="tfilter-chip px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap bg-slate-900 text-white dark:bg-white dark:text-slate-900">
+                Все
+              </button>
+              <button type="button" onclick="setTrivialStatusFilter('unstarted')" data-tfilter="unstarted"
+                class="tfilter-chip px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+                Не изучено
+              </button>
+              <button type="button" onclick="setTrivialStatusFilter('review')" data-tfilter="review"
+                class="tfilter-chip px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+                Повторить
+              </button>
+              <button type="button" onclick="setTrivialStatusFilter('mastered')" data-tfilter="mastered"
+                class="tfilter-chip px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+                Знаю 100%
+              </button>
+            </div>
+          </div>
+
+          <div id="trivial-list-container" class="space-y-4"></div>
+        </div>
+
       </div>
     </div>
 
   </main>
 
   <!-- Модальное окно: Случайная тема на повторение -->
-  <div id="random-topic-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+  <div id="random-topic-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl max-w-md w-full p-6 shadow-xl">
       <div class="flex items-center justify-between mb-3">
         <span id="random-modal-label" class="text-xs font-medium uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Экспресс-повторение</span>
-        <button onclick="closeModal('random-topic-modal')" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+        <button type="button" onclick="closeModal('random-topic-modal')" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -442,10 +580,10 @@
         <span>Статус: <strong id="random-topic-status">Не изучено</strong></span>
       </div>
       <div class="flex items-center gap-2">
-        <button onclick="pickRandomReviewTopic()" class="flex-1 py-2 px-3 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors">
+        <button type="button" onclick="pickRandomReviewTopic()" class="flex-1 py-2 px-3 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors">
           Другая тема
         </button>
-        <button id="random-topic-master-btn" class="flex-1 py-2 px-3 rounded-lg text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white transition-colors">
+        <button type="button" id="random-topic-master-btn" class="flex-1 py-2 px-3 rounded-lg text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white transition-colors">
           Отметить «Знаю 100%»
         </button>
       </div>
@@ -453,16 +591,16 @@
   </div>
 
   <!-- Модальное окно: Редактирование целевого балла -->
-  <div id="target-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+  <div id="target-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl max-w-sm w-full p-6 shadow-xl">
       <h3 id="target-modal-title" class="text-base font-semibold mb-1">Целевой балл ЕГЭ</h3>
       <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Укажите желаемый результат (от 36 до 100 баллов):</p>
       <input type="number" id="target-input" min="36" max="100" class="w-full px-3 py-2 text-lg font-mono bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:border-emerald-600 mb-4" />
       <div class="flex justify-end gap-2">
-        <button onclick="closeModal('target-modal')" class="px-3.5 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <button type="button" onclick="closeModal('target-modal')" class="px-3.5 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
           Отмена
         </button>
-        <button id="target-save-btn" onclick="saveTargetScore()" class="px-4 py-2 rounded-lg text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white">
+        <button type="button" id="target-save-btn" onclick="saveTargetScore()" class="px-4 py-2 rounded-lg text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white">
           Сохранить
         </button>
       </div>
@@ -470,19 +608,19 @@
   </div>
 
   <!-- Модальное окно: Экспорт / Импорт / Сброс -->
-  <div id="data-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+  <div id="data-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl max-w-md w-full p-6 shadow-xl space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-semibold">Управление данными (Биология + Химия)</h3>
-        <button onclick="closeModal('data-modal')" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+        <button type="button" onclick="closeModal('data-modal')" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
       <p class="text-xs text-slate-500 dark:text-slate-400">
-        Весь прогресс по обоим предметам автоматически сохраняется в браузере. Резервная копия JSON включает данные и по Биологии, и по Химии (также поддерживается импорт старых копий только по биологии).
+        Весь прогресс по обоим предметам (включая тривиальные названия) автоматически сохраняется. Резервная копия JSON позволяет перенести данные на другое устройство.
       </p>
       <div class="grid grid-cols-2 gap-2.5">
-        <button onclick="exportData()" class="py-2 px-3 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 flex items-center justify-center gap-1.5">
+        <button type="button" onclick="exportData()" class="py-2 px-3 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 flex items-center justify-center gap-1.5">
           <span>Скачать JSON</span>
         </button>
         <label class="py-2 px-3 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 flex items-center justify-center gap-1.5 cursor-pointer">
@@ -492,7 +630,7 @@
       </div>
       <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <span class="text-xs text-slate-500">Очистить прогресс обоих предметов:</span>
-        <button id="reset-confirm-btn" onclick="handleResetClick()" class="px-3 py-1.5 rounded-lg text-xs font-medium text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/50 border border-rose-200 dark:border-rose-900/50 transition-colors">
+        <button type="button" id="reset-confirm-btn" onclick="handleResetClick()" class="px-3 py-1.5 rounded-lg text-xs font-medium text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/50 border border-rose-200 dark:border-rose-900/50 transition-colors">
           Сбросить данные
         </button>
       </div>
@@ -501,9 +639,28 @@
 
   <script>
     /**
-     * КОНФИГУРАЦИЯ ПРЕДМЕТОВ (БИОЛОГИЯ И ХИМИЯ)
-     * Включает кодификаторы ФИПИ 2026 (сумма весов тем каждого предмета = 100.0 б.),
-     * официальные шкалы перевода первичных баллов во вторичные и акцентные стили.
+     * 1. БЕЗОПАСНОЕ ХРАНИЛИЩЕ (с резервом в оперативной памяти для песочниц)
+     */
+    const memoryStorageFallback = {};
+    function safeStorageGet(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return Object.prototype.hasOwnProperty.call(memoryStorageFallback, key)
+          ? memoryStorageFallback[key]
+          : null;
+      }
+    }
+    function safeStorageSet(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (e) {
+        memoryStorageFallback[key] = value;
+      }
+    }
+
+    /**
+     * 2. КОНФИГУРАЦИЯ ПРЕДМЕТОВ (БИОЛОГИЯ И ХИМИЯ)
      */
     const SUBJECTS_CONFIG = {
       biology: {
@@ -530,13 +687,11 @@
           focusBorder: 'focus:border-emerald-600 dark:focus:border-emerald-500',
           checkboxDone: 'bg-emerald-600 border-emerald-600 text-white'
         },
-        // Шкала перевода первичных баллов ЕГЭ по биологии (0–57) во вторичные (0–100)
         scale: [
           0, 3, 5, 8, 10, 13, 15, 18, 20, 23, 25, 28, 30, 33, 35, 36, 38, 39, 41, 42,
           44, 45, 47, 48, 50, 51, 53, 54, 56, 57, 59, 60, 62, 63, 65, 66, 68, 69, 71,
           72, 74, 75, 77, 78, 80, 81, 83, 84, 86, 87, 89, 90, 92, 94, 96, 98, 99, 100
         ],
-        // 7 разделов, 40 тем, сумма весов строго 100.0
         codifier: [
           {
             id: 'sec-1',
@@ -654,13 +809,11 @@
           focusBorder: 'focus:border-indigo-600 dark:focus:border-indigo-500',
           checkboxDone: 'bg-indigo-600 border-indigo-600 text-white'
         },
-        // Официальная шкала перевода первичных баллов ЕГЭ по химии (0–56) во вторичные (0–100, порог 36 б.)
         scale: [
           0, 4, 7, 10, 14, 17, 20, 23, 27, 30, 33, 36, 38, 39, 40, 42, 43, 44, 46,
           47, 48, 49, 51, 52, 53, 55, 56, 57, 58, 60, 61, 62, 64, 65, 66, 68, 69,
           70, 71, 73, 74, 75, 77, 78, 79, 80, 82, 84, 86, 88, 90, 91, 93, 95, 97, 99, 100
         ],
-        // 5 разделов, 33 ключевые темы, сумма весов строго 100.0
         codifier: [
           {
             id: 'c-sec-1',
@@ -734,7 +887,135 @@
       }
     };
 
-    // Вспомогательные функции перевода первичных и вторичных баллов для указанного предмета
+    /**
+     * 3. БАЗА ТРИВИАЛЬНЫХ НАЗВАНИЙ ЕГЭ ПО ХИМИИ (95 ВЕЩЕСТВ)
+     */
+    const TRIVIAL_CATEGORIES = {
+      salts: 'Соли и минералы',
+      oxides_acids_gases: 'Оксиды, кислоты, гидриды и газы',
+      organic: 'Органическая химия'
+    };
+
+    const TRIVIAL_SUBSTANCES = [
+      // Соли и минералы (48)
+      { id: 'triv-1', category: 'salts', name: 'Пищевая / питьевая сода', formula: 'NaHCO3', systematic: 'Гидрокарбонат натрия', hint: 'Кислая соль угольной кислоты; при нагревании разлагается на Na2CO3, CO2 и H2O.' },
+      { id: 'triv-2', category: 'salts', name: 'Кальцинированная сода', formula: 'Na2CO3', systematic: 'Карбонат натрия', hint: 'Безводная средняя соль натрия и угольной кислоты.' },
+      { id: 'triv-3', category: 'salts', name: 'Кристаллическая сода', formula: 'Na2CO3·10H2O', systematic: 'Декагидрат карбоната натрия', hint: 'Кристаллогидрат карбоната натрия с 10 молекулами воды.' },
+      { id: 'triv-4', category: 'salts', name: 'Поташ', formula: 'K2CO3', systematic: 'Карбонат калия', hint: 'Средняя соль калия и угольной кислоты, содержится в древесной золе.' },
+      { id: 'triv-5', category: 'salts', name: 'Едкий натр / каустическая сода', formula: 'NaOH', systematic: 'Гидроксид натрия', hint: 'Сильная щёлочь. Не путать с питьевой и кальцинированной содой!' },
+      { id: 'triv-6', category: 'salts', name: 'Едкое кали', formula: 'KOH', systematic: 'Гидроксид калия', hint: 'Сильная щёлочь, гидроксид калия.' },
+      { id: 'triv-7', category: 'salts', name: 'Гашёная известь / известковое молоко', formula: 'Ca(OH)2', systematic: 'Гидроксид кальция', hint: 'Прозрачный раствор — известковая вода, взвесь — известковое молоко.' },
+      { id: 'triv-8', category: 'salts', name: 'Негашёная известь', formula: 'CaO', systematic: 'Оксид кальция', hint: 'Основный оксид; бурно реагирует с водой с образованием Ca(OH)2.' },
+      { id: 'triv-9', category: 'salts', name: 'Известняк / мел / мрамор', formula: 'CaCO3', systematic: 'Карбонат кальция', hint: 'При прокаливании разлагается на CaO и CO2.' },
+      { id: 'triv-10', category: 'salts', name: 'Гипс', formula: 'CaSO4·2H2O', systematic: 'Дигидрат сульфата кальция', hint: 'Природный кристаллогидрат сульфата кальция с 2 молекулами воды.' },
+      { id: 'triv-11', category: 'salts', name: 'Жжёный гипс / алебастр', formula: 'CaSO4·0.5H2O', systematic: 'Гемигидрат сульфата кальция (2CaSO4·H2O)', hint: 'Получается при частичном обезвоживании гипса; с водой быстро твердеет.' },
+      { id: 'triv-12', category: 'salts', name: 'Медный купорос', formula: 'CuSO4·5H2O', systematic: 'Пентагидрат сульфата меди(II)', hint: 'Ярко-синие кристаллы; безводный CuSO4 имеет белый цвет.' },
+      { id: 'triv-13', category: 'salts', name: 'Железный купорос', formula: 'FeSO4·7H2O', systematic: 'Гептагидрат сульфата железа(II)', hint: 'Светло-зелёные кристаллы кристаллогидрата сульфата железа(II).' },
+      { id: 'triv-14', category: 'salts', name: 'Цинковый купорос', formula: 'ZnSO4·7H2O', systematic: 'Гептагидрат сульфата цинка', hint: 'Бесцветные кристаллы гептагидрата сульфата цинка.' },
+      { id: 'triv-15', category: 'salts', name: 'Глауберова соль (мирабилит)', formula: 'Na2SO4·10H2O', systematic: 'Декагидрат сульфата натрия', hint: 'Кристаллогидрат сульфата натрия с 10 молекулами воды.' },
+      { id: 'triv-16', category: 'salts', name: 'Горькая / английская соль', formula: 'MgSO4·7H2O', systematic: 'Гептагидрат сульфата магния', hint: 'Кристаллогидрат сульфата магния с 7 молекулами воды.' },
+      { id: 'triv-17', category: 'salts', name: 'Нашатырь', formula: 'NH4Cl', systematic: 'Хлорид аммония', hint: 'Твёрдая соль аммония. Не путать с нашатырным спиртом!' },
+      { id: 'triv-18', category: 'salts', name: 'Нашатырный спирт', formula: 'NH3·H2O', systematic: 'Гидрат аммиака (водный раствор аммиака)', hint: 'Слабое основание; в реакциях ЕГЭ записывается как NH3·H2O или NH3 + H2O.' },
+      { id: 'triv-19', category: 'salts', name: 'Чилийская селитра', formula: 'NaNO3', systematic: 'Нитрат натрия', hint: 'Селитры — нитраты щелочных, щёлочноземельных металлов или аммония.' },
+      { id: 'triv-20', category: 'salts', name: 'Калийная / индийская селитра', formula: 'KNO3', systematic: 'Нитрат калия', hint: 'Компонент чёрного пороха и калийно-азотное удобрение.' },
+      { id: 'triv-21', category: 'salts', name: 'Кальциевая / норвежская селитра', formula: 'Ca(NO3)2', systematic: 'Нитрат кальция', hint: 'Минеральное удобрение, нитрат кальция.' },
+      { id: 'triv-22', category: 'salts', name: 'Аммиачная селитра', formula: 'NH4NO3', systematic: 'Нитрат аммония', hint: 'При осторожном нагревании разлагается на N2O и 2H2O.' },
+      { id: 'triv-23', category: 'salts', name: 'Ляпис', formula: 'AgNO3', systematic: 'Нитрат серебра(I)', hint: 'Качественный реактив на галогенид-ионы (Cl-, Br-, I-).' },
+      { id: 'triv-24', category: 'salts', name: 'Марганцовка', formula: 'KMnO4', systematic: 'Перманганат калия', hint: 'Сильный окислитель тёмно-фиолетового цвета.' },
+      { id: 'triv-25', category: 'salts', name: 'Бертолетова соль', formula: 'KClO3', systematic: 'Хлорат калия', hint: 'При нагревании с MnO2 даёт KCl и O2, без катализатора — KClO4 и KCl.' },
+      { id: 'triv-26', category: 'salts', name: 'Жавелевая вода', formula: 'KClO', systematic: 'Раствор гипохлорита калия', hint: 'Получается при пропускании хлора через холодный раствор KOH.' },
+      { id: 'triv-27', category: 'salts', name: 'Хлорная / белильная известь', formula: 'Ca(ClO)Cl', systematic: 'Смешанная соль хлорноватистой и соляной кислот', hint: 'Получают пропусканием Cl2 через холодное известковое молоко Ca(OH)2.' },
+      { id: 'triv-28', category: 'salts', name: 'Поваренная / каменная соль', formula: 'NaCl', systematic: 'Хлорид натрия', hint: 'Природный минерал галит, пищевая соль.' },
+      { id: 'triv-29', category: 'salts', name: 'Сильвинит', formula: 'NaCl·KCl', systematic: 'Двойной хлорид натрия и калия', hint: 'Природная калийная руда.' },
+      { id: 'triv-30', category: 'salts', name: 'Карналлит', formula: 'KCl·MgCl2·6H2O', systematic: 'Гексагидрат двойного хлорида калия и магния', hint: 'Кристаллогидрат двойной соли калия и магния.' },
+      { id: 'triv-31', category: 'salts', name: 'Пирит / серный колчедан', formula: 'FeS2', systematic: 'Дисульфид железа(II)', hint: 'Степень окисления железа +2, серы −1. Сырьё для получения H2SO4.' },
+      { id: 'triv-32', category: 'salts', name: 'Магнетит / железная окалина', formula: 'Fe3O4', systematic: 'Смешанный оксид железа(II, III)', hint: 'FeO·Fe2O3; с кислотами образует соли железа(II) и железа(III).' },
+      { id: 'triv-33', category: 'salts', name: 'Гематит / красный железняк', formula: 'Fe2O3', systematic: 'Оксид железа(III)', hint: 'Амфотерный оксид с преобладанием основных свойств.' },
+      { id: 'triv-34', category: 'salts', name: 'Бурый железняк / лимонит', formula: 'Fe2O3·nH2O', systematic: 'Гидратированный оксид железа(III)', hint: 'Природная железная руда бурого цвета.' },
+      { id: 'triv-35', category: 'salts', name: 'Сидерит / железный шпат', formula: 'FeCO3', systematic: 'Карбонат железа(II)', hint: 'Природный минерал, карбонат двухвалентного железа.' },
+      { id: 'triv-36', category: 'salts', name: 'Малахит', formula: '(CuOH)2CO3', systematic: 'Гидроксокарбонат меди(II)', hint: 'Зелёный минерал, основная соль; при нагревании даёт 2CuO, CO2 и H2O.' },
+      { id: 'triv-37', category: 'salts', name: 'Киноварь', formula: 'HgS', systematic: 'Сульфид ртути(II)', hint: 'Ярко-красный минерал, основная ртутная руда.' },
+      { id: 'triv-38', category: 'salts', name: 'Сфалерит / цинковая обманка', formula: 'ZnS', systematic: 'Сульфид цинка', hint: 'Белый осадок; при обжиге на воздухе даёт ZnO и SO2.' },
+      { id: 'triv-39', category: 'salts', name: 'Галенит / свинцовый блеск', formula: 'PbS', systematic: 'Сульфид свинца(II)', hint: 'Чёрный сульфид свинца(II), основная свинцовая руда.' },
+      { id: 'triv-40', category: 'salts', name: 'Корунд / глинозём / боксит', formula: 'Al2O3', systematic: 'Оксид алюминия', hint: 'Амфотерный оксид; боксит — природная алюминиевая руда.' },
+      { id: 'triv-41', category: 'salts', name: 'Криолит', formula: 'Na3[AlF6]', systematic: 'Гексафтороалюминат натрия', hint: 'В расплаве криолита растворяют Al2O3 при промышленном электролизе алюминия.' },
+      { id: 'triv-42', category: 'salts', name: 'Плавиковый шпат / флюорит', formula: 'CaF2', systematic: 'Фторид кальция', hint: 'При нагревании с конц. H2SO4 выделяет фтороводород HF.' },
+      { id: 'triv-43', category: 'salts', name: 'Фосфорит / апатит', formula: 'Ca3(PO4)2', systematic: 'Ортофосфат кальция', hint: 'Основное минеральное сырьё для получения фосфора и фосфорных удобрений.' },
+      { id: 'triv-44', category: 'salts', name: 'Доломит', formula: 'CaCO3·MgCO3', systematic: 'Двойной карбонат кальция и магния', hint: 'Природный минерал состава CaMg(CO3)2.' },
+      { id: 'triv-45', category: 'salts', name: 'Баритовая каша / тяжёлый шпат', formula: 'BaSO4', systematic: 'Сульфат бария', hint: 'Белый осадок, нерастворимый в воде и сильных кислотах.' },
+      { id: 'triv-46', category: 'salts', name: 'Сулема', formula: 'HgCl2', systematic: 'Хлорид ртути(II)', hint: 'Ядовитая соль двухвалентной ртути (каломель — Hg2Cl2).' },
+      { id: 'triv-47', category: 'salts', name: 'Красная кровяная соль', formula: 'K3[Fe(CN)6]', systematic: 'Гексацианоферрат(III) калия', hint: 'Комплексная соль с железом +3; качественный реактив на катион Fe2+.' },
+      { id: 'triv-48', category: 'salts', name: 'Жёлтая кровяная соль', formula: 'K4[Fe(CN)6]', systematic: 'Гексацианоферрат(II) калия', hint: 'Комплексная соль с железом +2; качественный реактив на катион Fe3+.' },
+      { id: 'triv-49', category: 'salts', name: 'Хромпик', formula: 'K2Cr2O7', systematic: 'Дихромат калия', hint: 'Оранжевый окислитель; в кислой среде переходит в зелёные соли Cr3+.' },
+      { id: 'triv-50', category: 'salts', name: 'Гипосульфит / тиосульфат натрия', formula: 'Na2S2O3', systematic: 'Тиосульфат натрия', hint: 'В кислой среде разлагается с выделением серы (S), SO2 и воды.' },
+
+      // Оксиды, кислоты, гидриды и газы (18)
+      { id: 'triv-51', category: 'oxides_acids_gases', name: 'Угарный газ', formula: 'CO', systematic: 'Оксид углерода(II)', hint: 'Несолеобразующий оксид; при нагревании реагирует с расплавом NaOH с образованием HCOONa.' },
+      { id: 'triv-52', category: 'oxides_acids_gases', name: 'Углекислый газ / сухой лёд', formula: 'CO2', systematic: 'Оксид углерода(IV)', hint: 'Кислотный оксид; «сухим льдом» называют твёрдый диоксид углерода.' },
+      { id: 'triv-53', category: 'oxides_acids_gases', name: 'Веселящий газ', formula: 'N2O', systematic: 'Оксид азота(I)', hint: 'Несолеобразующий оксид азота со сладковатым запахом.' },
+      { id: 'triv-54', category: 'oxides_acids_gases', name: 'Бурый газ / «лисий хвост»', formula: 'NO2', systematic: 'Оксид азота(IV)', hint: 'Бурый ядовитый газ; с водой даёт смесь кислот HNO3 и HNO2.' },
+      { id: 'triv-55', category: 'oxides_acids_gases', name: 'Сернистый газ', formula: 'SO2', systematic: 'Оксид серы(IV)', hint: 'Бесцветный газ с резким запахом; кислотный оксид, проявляющий ОВ-двойственность.' },
+      { id: 'triv-56', category: 'oxides_acids_gases', name: 'Серный ангидрид', formula: 'SO3', systematic: 'Оксид серы(VI)', hint: 'Ангидрид серной кислоты; реагирует с водой с образованием H2SO4.' },
+      { id: 'triv-57', category: 'oxides_acids_gases', name: 'Сероводород', formula: 'H2S', systematic: 'Сульфид водорода', hint: 'Газ с запахом тухлых яиц, сильный восстановитель.' },
+      { id: 'triv-58', category: 'oxides_acids_gases', name: 'Фосфин', formula: 'PH3', systematic: 'Фосфид водорода', hint: 'Ядовитый газ с запахом тухлой рыбы; получается при гидролизе фосфидов (Ca3P2).' },
+      { id: 'triv-59', category: 'oxides_acids_gases', name: 'Силан', formula: 'SiH4', systematic: 'Силицид водорода', hint: 'Газообразное соединение кремния с водородом; самовоспламеняется на воздухе.' },
+      { id: 'triv-60', category: 'oxides_acids_gases', name: 'Пергидроль / перекись водорода', formula: 'H2O2', systematic: 'Пероксид водорода', hint: 'Степень окисления кислорода −1; пергидроль — 30%-й водный раствор H2O2.' },
+      { id: 'triv-61', category: 'oxides_acids_gases', name: 'Соляная кислота', formula: 'HCl', systematic: 'Хлороводородная кислота (водный р-р)', hint: 'Сильная одноосновная бескислородная кислота.' },
+      { id: 'triv-62', category: 'oxides_acids_gases', name: 'Плавиковая кислота', formula: 'HF', systematic: 'Фтороводородная кислота (водный р-р)', hint: 'Слабая кислота, способная растворять стекло (SiO2).' },
+      { id: 'triv-63', category: 'oxides_acids_gases', name: 'Царская водка', formula: 'HNO3 + 3HCl', systematic: 'Смесь конц. азотной и соляной кислот (1:3)', hint: 'Растворяет золото и платину.' },
+      { id: 'triv-64', category: 'oxides_acids_gases', name: 'Олеум', formula: 'H2SO4·nSO3', systematic: 'Раствор SO3 в безводной H2SO4', hint: 'Дымящая на воздухе жидкость, промежуточный продукт производства H2SO4.' },
+      { id: 'triv-65', category: 'oxides_acids_gases', name: 'Кварц / кремнезём', formula: 'SiO2', systematic: 'Оксид кремния(IV)', hint: 'Кислотный оксид с атомной решёткой; не растворяется в воде.' },
+      { id: 'triv-66', category: 'oxides_acids_gases', name: 'Жидкое стекло / силикатный клей', formula: 'Na2SiO3', systematic: 'Водный раствор силиката натрия (или калия)', hint: 'Растворимый силикат щелочного металла.' },
+      { id: 'triv-67', category: 'oxides_acids_gases', name: 'Карборунд', formula: 'SiC', systematic: 'Карбид кремния', hint: 'Сверхтвёрдый материал с атомной кристаллической решёткой.' },
+      { id: 'triv-68', category: 'oxides_acids_gases', name: 'Карбид кальция', formula: 'CaC2', systematic: 'Ацетиленид кальция', hint: 'При гидролизе водой выделяет ацетилен C2H2 и Ca(OH)2.' },
+
+      // Органическая химия (27)
+      { id: 'triv-69', category: 'organic', name: 'Болотный / рудничный газ', formula: 'CH4', systematic: 'Метан', hint: 'Простейший алкан, главный компонент природного газа.' },
+      { id: 'triv-70', category: 'organic', name: 'Этилен', formula: 'C2H4', systematic: 'Этен (CH2=CH2)', hint: 'Простейший алкен, мономер полиэтилена.' },
+      { id: 'triv-71', category: 'organic', name: 'Ацетилен', formula: 'C2H2', systematic: 'Этин (HC≡CH)', hint: 'Простейший алкин; получают из метана при 1500 °C или из CaC2.' },
+      { id: 'triv-72', category: 'organic', name: 'Изопрен', formula: 'C5H8', systematic: '2-метилбутадиен-1,3', hint: 'Сопряжённый алкадиен, мономер натурального каучука.' },
+      { id: 'triv-73', category: 'organic', name: 'Дивинил', formula: 'C4H6', systematic: 'Бутадиен-1,3', hint: 'Получают из этанола по реакции Лебедева; мономер синтетического каучука.' },
+      { id: 'triv-74', category: 'organic', name: 'Стирол', formula: 'C6H5CH=CH2', systematic: 'Винилбензол (фенилэтилен)', hint: 'Ароматический углеводород с непредельной боковой цепью.' },
+      { id: 'triv-75', category: 'organic', name: 'Толуол', formula: 'C6H5CH3', systematic: 'Метилбензол', hint: 'Окисляется KMnO4 в кислой среде до бензойной кислоты C6H5COOH.' },
+      { id: 'triv-76', category: 'organic', name: 'Ксилол', formula: 'C6H4(CH3)2', systematic: 'Диметилбензол (орто-, мета-, пара-)', hint: 'Гомолог бензола с двумя метильными заместителями.' },
+      { id: 'triv-77', category: 'organic', name: 'Кумол', formula: 'C6H5CH(CH3)2', systematic: 'Изопропилбензол', hint: 'Сырьё для кумольного способа получения фенола и ацетона.' },
+      { id: 'triv-78', category: 'organic', name: 'Хлороформ', formula: 'CHCl3', systematic: 'Трихлорметан', hint: 'Третий продукт хлорирования метана на свету.' },
+      { id: 'triv-79', category: 'organic', name: 'Древесный спирт', formula: 'CH3OH', systematic: 'Метанол', hint: 'Простейший одноатомный спирт, сильнейший яд.' },
+      { id: 'triv-80', category: 'organic', name: 'Винный спирт', formula: 'C2H5OH', systematic: 'Этанол', hint: 'Получают гидратацией этилена или спиртовым брожением глюкозы.' },
+      { id: 'triv-81', category: 'organic', name: 'Этиленгликоль', formula: 'HOCH2–CH2OH', systematic: 'Этандиол-1,2', hint: 'Двухатомный спирт, даёт ярко-синий комплекс со свежеосаждённым Cu(OH)2.' },
+      { id: 'triv-82', category: 'organic', name: 'Глицерин', formula: 'C3H5(OH)3', systematic: 'Пропантриол-1,2,3', hint: 'Трёхатомный спирт, входит в состав жиров.' },
+      { id: 'triv-83', category: 'organic', name: 'Фенол / карболовая кислота', formula: 'C6H5OH', systematic: 'Гидроксибензол', hint: 'Слабая кислота: реагирует со щелочами (NaOH), но не с NaHCO3.' },
+      { id: 'triv-84', category: 'organic', name: 'Формальдегид / формалин', formula: 'HCHO', systematic: 'Метаналь (формалин — 40% водный р-р)', hint: 'При окислении превращается в углекислый газ и воду.' },
+      { id: 'triv-85', category: 'organic', name: 'Ацетальдегид', formula: 'CH3CHO', systematic: 'Этаналь (уксусный альдегид)', hint: 'Образуется при гидратации ацетилена по реакции Кучерова.' },
+      { id: 'triv-86', category: 'organic', name: 'Ацетон', formula: 'CH3COCH3', systematic: 'Пропанон (диметилкетон)', hint: 'Простейший кетон; не вступает в реакцию серебряного зеркала.' },
+      { id: 'triv-87', category: 'organic', name: 'Муравьиная кислота', formula: 'HCOOH', systematic: 'Метановая кислота', hint: 'Имеет альдегидную группу и даёт реакцию серебряного зеркала.' },
+      { id: 'triv-88', category: 'organic', name: 'Уксусная / ледяная кислота', formula: 'CH3COOH', systematic: 'Этановая кислота', hint: 'Безводная уксусная кислота замерзает при +16,6 °C.' },
+      { id: 'triv-89', category: 'organic', name: 'Масляная кислота', formula: 'C3H7COOH', systematic: 'Бутановая кислота', hint: 'Предельная карбоновая кислота с 4 атомами углерода.' },
+      { id: 'triv-90', category: 'organic', name: 'Пальмитиновая кислота', formula: 'C15H31COOH', systematic: 'Гексадекановая кислота', hint: 'Высшая предельная карбоновая кислота (16 атомов C).' },
+      { id: 'triv-91', category: 'organic', name: 'Стеариновая кислота', formula: 'C17H35COOH', systematic: 'Октадекановая кислота', hint: 'Высшая предельная карбоновая кислота (18 атомов C).' },
+      { id: 'triv-92', category: 'organic', name: 'Олеиновая кислота', formula: 'C17H33COOH', systematic: 'Октадецен-9-овая кислота', hint: 'Высшая непредельная кислота с одной двойной связью (18 атомов C).' },
+      { id: 'triv-93', category: 'organic', name: 'Щавелевая кислота', formula: 'HOOC–COOH', systematic: 'Этандиовая кислота', hint: 'Простейшая двухосновная карбоновая кислота.' },
+      { id: 'triv-94', category: 'organic', name: 'Анилин', formula: 'C6H5NH2', systematic: 'Фениламин', hint: 'Первичный ароматический амин, более слабое основание, чем аммиак.' },
+      { id: 'triv-95', category: 'organic', name: 'Глицин / аланин', formula: 'H2N–CH2–COOH', systematic: 'Аминоуксусная кислота (глицин)', hint: 'Простейшая α-аминокислота (аланин — CH3–CH(NH2)–COOH).' }
+    ];
+
+    /**
+     * 4. УТИЛИТЫ И ФОРМАТИРОВАНИЕ
+     */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Превращает цифры после элементов/скобок в нижние индексы <sub> (с сохранением 0.5H2O)
+    function formatChemFormula(str) {
+      if (!str) return '';
+      return escapeHtml(str).replace(/([A-Za-z\)\]])(\d+)/g, '$1<sub>$2</sub>');
+    }
+
     function primaryToSecondary(primary, subjectId = state.activeSubject) {
       const cfg = SUBJECTS_CONFIG[subjectId];
       const p = Math.max(0, Math.min(cfg.maxPrimary, Math.round(Number(primary) || 0)));
@@ -756,47 +1037,6 @@
       return bestP;
     }
 
-    // Ключи хранения в localStorage (новый единый v2 и старый v1 для миграции)
-    const STORAGE_KEY = 'ege_tracker_bio_chem_v2';
-    const LEGACY_BIO_KEY = 'bio_ege_tracker_state_v1';
-
-    function createDefaultSubjectState() {
-      return {
-        topicStatuses: {},      // { [topicId]: 0 | 1 | 2 }
-        targetScore: 85,
-        mocks: [],              // [{ id, date, source, primary, secondary, notes }]
-        collapsedSections: {}
-      };
-    }
-
-    const defaultState = {
-      activeSubject: 'biology',
-      subjects: {
-        biology: createDefaultSubjectState(),
-        chemistry: createDefaultSubjectState()
-      },
-      activeDates: [], // Общая ежедневная серия занятий ['YYYY-MM-DD', ...]
-      bestStreak: 0,
-      theme: 'light'
-    };
-
-    let state = loadState();
-    let currentFilter = 'all';
-    let resetConfirmTimeout = null;
-
-    // Доступ к состоянию и конфигурации активного предмета
-    function getActiveConfig() {
-      return SUBJECTS_CONFIG[state.activeSubject] || SUBJECTS_CONFIG.biology;
-    }
-
-    function getActiveSubjectState() {
-      if (!state.subjects[state.activeSubject]) {
-        state.subjects[state.activeSubject] = createDefaultSubjectState();
-      }
-      return state.subjects[state.activeSubject];
-    }
-
-    // Утилита получения локальной даты в формате YYYY-MM-DD
     function getTodayStr() {
       const now = new Date();
       const offset = now.getTimezoneOffset() * 60000;
@@ -810,33 +1050,69 @@
       return new Date(d - offset).toISOString().split('T')[0];
     }
 
-    // Загрузка состояния с автоматической миграцией из bio_ege_tracker_state_v1
+    /**
+     * 5. СОСТОЯНИЕ ПРИЛОЖЕНИЯ И МИГРАЦИЯ ДАННЫХ
+     */
+    const STORAGE_KEY = 'ege_tracker_bio_chem_v2';
+    const LEGACY_BIO_KEY = 'bio_ege_tracker_state_v1';
+
+    function createDefaultSubjectState(includeTrivial = false) {
+      const base = {
+        topicStatuses: {},
+        targetScore: 85,
+        mocks: [],
+        collapsedSections: {}
+      };
+      if (includeTrivial) {
+        base.trivialStatuses = {};
+      }
+      return base;
+    }
+
+    function createDefaultState() {
+      return {
+        activeSubject: 'biology',
+        subjects: {
+          biology: createDefaultSubjectState(false),
+          chemistry: createDefaultSubjectState(true)
+        },
+        activeDates: [],
+        bestStreak: 0,
+        theme: 'light'
+      };
+    }
+
     function loadState() {
       try {
-        const rawV2 = localStorage.getItem(STORAGE_KEY);
+        const rawV2 = safeStorageGet(STORAGE_KEY);
         if (rawV2) {
           const parsed = JSON.parse(rawV2);
+          const def = createDefaultState();
+          const chem = {
+            ...createDefaultSubjectState(true),
+            ...(parsed.subjects && parsed.subjects.chemistry ? parsed.subjects.chemistry : {})
+          };
+          // Поддержка обратной совместимости если trivialStatuses лежал в корне
+          if (parsed.trivialStatuses && typeof parsed.trivialStatuses === 'object') {
+            chem.trivialStatuses = { ...parsed.trivialStatuses, ...chem.trivialStatuses };
+          }
           return {
-            ...structuredClone(defaultState),
+            ...def,
             ...parsed,
             subjects: {
               biology: {
-                ...createDefaultSubjectState(),
+                ...createDefaultSubjectState(false),
                 ...(parsed.subjects && parsed.subjects.biology ? parsed.subjects.biology : {})
               },
-              chemistry: {
-                ...createDefaultSubjectState(),
-                ...(parsed.subjects && parsed.subjects.chemistry ? parsed.subjects.chemistry : {})
-              }
+              chemistry: chem
             }
           };
         }
 
-        // Проверка старого ключа только для биологии
-        const rawV1 = localStorage.getItem(LEGACY_BIO_KEY);
+        const rawV1 = safeStorageGet(LEGACY_BIO_KEY);
         if (rawV1) {
           const legacy = JSON.parse(rawV1);
-          const migrated = structuredClone(defaultState);
+          const migrated = createDefaultState();
           migrated.subjects.biology = {
             topicStatuses: legacy.topicStatuses || {},
             targetScore: typeof legacy.targetScore === 'number' ? legacy.targetScore : 85,
@@ -846,29 +1122,62 @@
           migrated.activeDates = Array.isArray(legacy.activeDates) ? legacy.activeDates : [];
           migrated.bestStreak = typeof legacy.bestStreak === 'number' ? legacy.bestStreak : 0;
           migrated.theme = legacy.theme === 'dark' ? 'dark' : 'light';
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+          safeStorageSet(STORAGE_KEY, JSON.stringify(migrated));
           return migrated;
         }
-
-        return structuredClone(defaultState);
       } catch (e) {
-        console.error('Ошибка чтения localStorage:', e);
-        return structuredClone(defaultState);
+        console.warn('Не удалось прочитать сохранённый прогресс:', e);
       }
+      return createDefaultState();
     }
 
-    // Сохранение состояния в localStorage
+    let state = loadState();
+    let currentFilter = 'all';
+    let currentTab = 'topics';
+    let resetConfirmTimeout = null;
+
+    // Состояние тренажёра и справочника тривиальных названий
+    let trivialStatusFilter = 'all';
+    let hideTrivialFormulas = false;
+    let trivialQuizMode = 'name_to_formula';
+    let trivialQuizSessionStreak = 0;
+    let currentQuizQuestion = null;
+
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        safeStorageSet(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
-        showToast('Не удалось сохранить данные в браузере', 'error');
+        console.warn('Ошибка сохранения:', e);
       }
     }
 
-    // Уведомления Toast
+    function getActiveConfig() {
+      return SUBJECTS_CONFIG[state.activeSubject] || SUBJECTS_CONFIG.biology;
+    }
+
+    function getActiveSubjectState() {
+      if (!state.subjects[state.activeSubject]) {
+        state.subjects[state.activeSubject] = createDefaultSubjectState(state.activeSubject === 'chemistry');
+      }
+      return state.subjects[state.activeSubject];
+    }
+
+    function getTrivialStatusesMap() {
+      if (!state.subjects.chemistry) {
+        state.subjects.chemistry = createDefaultSubjectState(true);
+      }
+      if (!state.subjects.chemistry.trivialStatuses) {
+        state.subjects.chemistry.trivialStatuses = {};
+      }
+      return state.subjects.chemistry.trivialStatuses;
+    }
+
+    /**
+     * 6. УВЕДОМЛЕНИЯ, ТЕМА И ПЕРЕКЛЮЧЕНИЕ ПРЕДМЕТОВ
+     */
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
+      if (!container) return;
       const toast = document.createElement('div');
       const isChem = state.activeSubject === 'chemistry';
       const dotColor = type === 'error'
@@ -879,10 +1188,7 @@
         : 'border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100';
 
       toast.className = `pointer-events-auto bg-white dark:bg-slate-900 border ${borderClass} px-3.5 py-2.5 rounded-lg shadow-md text-xs font-medium flex items-center gap-2 transition-all duration-200 translate-y-2 opacity-0`;
-      toast.innerHTML = `
-        <span class="w-2 h-2 rounded-full ${dotColor}"></span>
-        <span>${message}</span>
-      `;
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full ${dotColor}"></span><span>${escapeHtml(message)}</span>`;
       container.appendChild(toast);
       requestAnimationFrame(() => {
         toast.classList.remove('translate-y-2', 'opacity-0');
@@ -893,13 +1199,14 @@
       }, 2600);
     }
 
-    // Применение темы (светлая / тёмная)
     function applyTheme() {
       const html = document.documentElement;
       if (state.theme === 'dark') {
         html.classList.add('dark');
+        html.classList.remove('light');
       } else {
         html.classList.remove('dark');
+        html.classList.add('light');
       }
     }
 
@@ -910,13 +1217,15 @@
       renderMockChart();
     }
 
-    // Переключение активного предмета (Биология / Химия)
     function switchSubject(subjectId) {
       if (!SUBJECTS_CONFIG[subjectId] || state.activeSubject === subjectId) return;
       state.activeSubject = subjectId;
       saveState();
 
-      // Сброс поиска при переключении предмета для удобства
+      if (subjectId !== 'chemistry' && currentTab === 'trivial') {
+        switchTab('topics');
+      }
+
       const searchEl = document.getElementById('topic-search');
       if (searchEl) searchEl.value = '';
 
@@ -924,13 +1233,23 @@
       updateAllUI();
     }
 
-    // Обновление заголовков, плейсхолдеров и акцентных цветов под активный предмет
     function applySubjectThemeAndLabels() {
       const cfg = getActiveConfig();
       const acc = cfg.accent;
       const isBio = cfg.id === 'biology';
 
-      // Бейдж и заголовки в шапке
+      // Показ/скрытие вкладки "Тривиальные названия"
+      const trivialTabBtn = document.getElementById('tab-btn-trivial');
+      if (trivialTabBtn) {
+        if (!isBio) {
+          trivialTabBtn.classList.remove('hidden');
+          trivialTabBtn.classList.add('inline-flex');
+        } else {
+          trivialTabBtn.classList.add('hidden');
+          trivialTabBtn.classList.remove('inline-flex');
+        }
+      }
+
       const badge = document.getElementById('header-subject-badge');
       badge.textContent = cfg.badge;
       badge.className = `w-8 h-8 rounded-lg ${acc.badgeBg} text-white flex items-center justify-center font-mono font-bold text-xs tracking-tighter transition-colors`;
@@ -939,33 +1258,28 @@
       document.getElementById('header-subject-title').innerHTML = titleHtml;
       document.getElementById('mobile-subject-title').innerHTML = titleHtml;
 
-      // Кнопки переключателя предметов в шапке
       const btnBio = document.getElementById('subj-btn-biology');
       const btnChem = document.getElementById('subj-btn-chemistry');
       if (isBio) {
-        btnBio.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 shadow-xs';
+        btnBio.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 shadow-sm';
         btnChem.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
       } else {
         btnBio.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
-        btnChem.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-400 shadow-xs';
+        btnChem.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-400 shadow-sm';
       }
 
-      // Иконки повторения
       document.getElementById('random-btn-icon').className = `w-3.5 h-3.5 ${acc.text} transition-colors`;
       document.getElementById('mobile-random-icon').className = `w-3.5 h-3.5 ${acc.text}`;
 
-      // Акценты дашборда
       document.getElementById('predicted-badge').className = `text-xs font-mono px-2 py-0.5 rounded border transition-colors ${acc.pillBg}`;
       document.getElementById('predicted-bar').className = `h-full ${acc.barBg} rounded-full transition-all duration-300`;
       document.getElementById('edit-target-btn').className = `text-xs ${acc.text} hover:underline font-medium transition-colors`;
       document.getElementById('legend-mastered-dot').className = `w-2.5 h-2.5 rounded-full ${acc.barBg} inline-block`;
 
-      // Поисковая строка
       const searchInput = document.getElementById('topic-search');
       searchInput.placeholder = cfg.searchPlaceholder;
       searchInput.className = `w-full pl-9 pr-3 py-1.5 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none ${acc.focusBorder} transition-colors`;
 
-      // Форма пробников и шкала первичных баллов
       document.getElementById('mock-form-title').textContent = `Добавить результат (${cfg.name})`;
       document.getElementById('mock-source').placeholder = cfg.sourcePlaceholder;
       document.getElementById('mock-notes').placeholder = cfg.notesPlaceholder;
@@ -974,7 +1288,6 @@
       document.getElementById('mock-submit-btn').className = `w-full py-2 px-4 rounded-lg text-sm font-medium ${acc.btnBg} text-white transition-colors`;
       document.getElementById('chart-legend-line').className = `w-3 h-0.5 ${acc.barBg} inline-block`;
 
-      // Акценты модальных окон
       document.getElementById('random-modal-label').className = `text-xs font-medium uppercase tracking-wider ${acc.text}`;
       document.getElementById('random-topic-master-btn').className = `flex-1 py-2 px-3 rounded-lg text-xs font-medium ${acc.btnBg} text-white transition-colors`;
       document.getElementById('target-modal-title').textContent = `Целевой балл ЕГЭ (${cfg.name})`;
@@ -984,7 +1297,9 @@
       updateMockScorePreview();
     }
 
-    // Переключение статуса темы (0 -> 1 -> 2 -> 0) или прямая установка
+    /**
+     * 7. ДАШБОРД И КОДИФИКАТОР ТЕМ
+     */
     function setTopicStatus(topicId, newStatus) {
       const subjState = getActiveSubjectState();
       const prev = subjState.topicStatuses[topicId] || 0;
@@ -1001,7 +1316,6 @@
       updateAllUI();
     }
 
-    // Расчёт текущего прогнозируемого балла и статистики активного предмета
     function calculateMetrics() {
       const cfg = getActiveConfig();
       const subjState = getActiveSubjectState();
@@ -1052,7 +1366,6 @@
       };
     }
 
-    // Расчёт общей серии дней (Streak)
     function calculateStreak() {
       const activeSet = new Set(state.activeDates);
       const today = getTodayStr();
@@ -1080,7 +1393,6 @@
       };
     }
 
-    // Отметить сегодняшний день как активный
     function markTodayActive(manual = false) {
       const today = getTodayStr();
       if (!state.activeDates.includes(today)) {
@@ -1096,7 +1408,6 @@
       }
     }
 
-    // Обновление верхнего дашборда
     function updateDashboard() {
       const cfg = getActiveConfig();
       const acc = cfg.accent;
@@ -1104,14 +1415,12 @@
       const metrics = calculateMetrics();
       const streak = calculateStreak();
 
-      // Прогноз балла
       document.getElementById('predicted-score').textContent = metrics.predictedScore.toFixed(1);
       document.getElementById('predicted-bar').style.width = `${Math.min(100, metrics.predictedScore)}%`;
       document.getElementById('topics-completed-label').textContent =
         `${metrics.masteredCount} изучено${metrics.reviewCount > 0 ? ` · ${metrics.reviewCount} повт.` : ''} из ${metrics.totalTopics}`;
       document.getElementById('completion-percent').textContent = `${Math.round(metrics.predictedScore)}%`;
 
-      // Цель
       document.getElementById('target-score-display').textContent = subjState.targetScore;
       const diff = Number((metrics.predictedScore - subjState.targetScore).toFixed(1));
       const badge = document.getElementById('target-status-badge');
@@ -1123,7 +1432,6 @@
         badge.className = 'text-xs font-mono font-medium px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
       }
 
-      // Последний пробник
       const latestMockEl = document.getElementById('latest-mock-summary');
       if (subjState.mocks.length > 0) {
         const sorted = [...subjState.mocks].sort((a, b) => b.date.localeCompare(a.date));
@@ -1132,7 +1440,6 @@
         latestMockEl.textContent = 'Нет данных';
       }
 
-      // Серия дней
       document.getElementById('current-streak').textContent = streak.current;
       document.getElementById('best-streak').textContent = streak.best;
       document.getElementById('header-streak-count').textContent = streak.current;
@@ -1151,15 +1458,11 @@
         checkinBtn.className = `w-full py-1.5 px-3 rounded-lg text-xs font-medium transition-colors ${acc.btnBg} text-white`;
       }
 
-      // Тепловая карта за 28 дней
       renderHeatmap();
-
-      // Правая панель: прогресс по разделам и топ-темы
       renderSectionSidebar(metrics.sectionStats);
       renderHighYieldTopics();
     }
 
-    // Отрисовка тепловой карты активности (28 дней)
     function renderHeatmap() {
       const grid = document.getElementById('heatmap-grid');
       const acc = getActiveConfig().accent;
@@ -1185,15 +1488,14 @@
       document.getElementById('active-days-28').textContent = `${activeCount} / 28 дн.`;
     }
 
-    // Отрисовка статистики по разделам в сайдбаре
     function renderSectionSidebar(sectionStats) {
       const acc = getActiveConfig().accent;
       const container = document.getElementById('section-stats-list');
       container.innerHTML = sectionStats.map(sec => `
         <div>
           <div class="flex items-center justify-between text-xs mb-1">
-            <span class="font-medium text-slate-700 dark:text-slate-300 truncate pr-2" title="${sec.title}">
-              ${sec.code}. ${sec.title}
+            <span class="font-medium text-slate-700 dark:text-slate-300 truncate pr-2" title="${escapeHtml(sec.title)}">
+              ${escapeHtml(sec.code)}. ${escapeHtml(sec.title)}
             </span>
             <span class="font-mono text-slate-500 dark:text-slate-400 shrink-0 tabular-nums">
               ${sec.score}/${sec.max} б.
@@ -1206,7 +1508,6 @@
       `).join('');
     }
 
-    // Отрисовка блока "Точки быстрого роста" (неизученные темы с макс. весом)
     function renderHighYieldTopics() {
       const cfg = getActiveConfig();
       const acc = cfg.accent;
@@ -1229,7 +1530,7 @@
       if (top.length === 0) {
         container.innerHTML = `
           <div class="text-xs ${acc.pillBg} p-3 rounded-lg border">
-            Все темы кодификатора по предмету «${cfg.name}» уже начаты или изучены!
+            Все темы кодификатора по предмету «${escapeHtml(cfg.name)}» уже начаты или изучены!
           </div>`;
         return;
       }
@@ -1237,10 +1538,10 @@
       container.innerHTML = top.map(t => `
         <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800 flex items-start justify-between gap-2.5">
           <div class="min-w-0">
-            <div class="text-[11px] font-mono text-slate-400 mb-0.5">${t.code} · ${t.tag}</div>
-            <div class="text-xs font-medium text-slate-800 dark:text-slate-200 leading-snug line-clamp-2">${t.title}</div>
+            <div class="text-[11px] font-mono text-slate-400 mb-0.5">${escapeHtml(t.code)} · ${escapeHtml(t.tag)}</div>
+            <div class="text-xs font-medium text-slate-800 dark:text-slate-200 leading-snug">${escapeHtml(t.title)}</div>
           </div>
-          <button onclick="setTopicStatus('${t.id}', 2)" title="Отметить как изученную (+${t.weight} б.)"
+          <button type="button" onclick="setTopicStatus('${t.id}', 2)" title="Отметить как изученную (+${t.weight} б.)"
             class="shrink-0 px-2 py-1 rounded text-[11px] font-mono font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 ${acc.borderHover} ${acc.text} transition-colors">
             +${t.weight} б.
           </button>
@@ -1248,7 +1549,6 @@
       `).join('');
     }
 
-    // Фильтрация тем
     function setTopicFilter(filter) {
       currentFilter = filter;
       document.querySelectorAll('.filter-chip').forEach(btn => {
@@ -1261,7 +1561,6 @@
       renderTopics();
     }
 
-    // Сворачивание/разворачивание раздела
     function toggleSectionCollapse(secId) {
       const subjState = getActiveSubjectState();
       subjState.collapsedSections[secId] = !subjState.collapsedSections[secId];
@@ -1269,7 +1568,6 @@
       renderTopics();
     }
 
-    // Отрисовка основного списка разделов и тем
     function renderTopics() {
       const cfg = getActiveConfig();
       const acc = cfg.accent;
@@ -1308,16 +1606,15 @@
 
         html += `
           <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-            <!-- Заголовок раздела -->
-            <button onclick="toggleSectionCollapse('${sec.id}')"
+            <button type="button" onclick="toggleSectionCollapse('${sec.id}')"
               class="w-full px-4 sm:px-5 py-3.5 bg-slate-50/70 dark:bg-slate-900/50 border-b ${isCollapsed ? 'border-transparent' : 'border-slate-200/80 dark:border-slate-800'} flex items-center justify-between gap-3 text-left hover:bg-slate-100/70 dark:hover:bg-slate-800/40 transition-colors">
               <div class="flex items-center gap-2.5 min-w-0">
                 <svg class="w-4 h-4 text-slate-400 shrink-0 transition-transform ${isCollapsed ? '-rotate-90' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
                 <div class="min-w-0">
-                  <span class="text-[11px] font-mono uppercase tracking-wider ${acc.text} font-semibold block">${sec.code}</span>
-                  <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">${sec.title}</h3>
+                  <span class="text-[11px] font-mono uppercase tracking-wider ${acc.text} font-semibold block">${escapeHtml(sec.code)}</span>
+                  <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">${escapeHtml(sec.title)}</h3>
                 </div>
               </div>
               <div class="shrink-0 flex items-center gap-2">
@@ -1327,7 +1624,6 @@
               </div>
             </button>
 
-            <!-- Список тем раздела -->
             <div class="${isCollapsed ? 'hidden' : 'divide-y divide-slate-100 dark:divide-slate-800/80'}">
               ${filteredTopics.map(t => {
                 const st = subjState.topicStatuses[t.id] || 0;
@@ -1336,8 +1632,7 @@
                 return `
                   <div class="px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/60 dark:hover:bg-slate-800/20 transition-colors">
                     <div class="flex items-start gap-3 min-w-0">
-                      <!-- Быстрый чекбокс-переключатель -->
-                      <button onclick="setTopicStatus('${t.id}')" title="Кликните для смены статуса освоения"
+                      <button type="button" onclick="setTopicStatus('${t.id}')" title="Кликните для смены статуса освоения"
                         class="mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-all ${
                           st === 2
                             ? acc.checkboxDone
@@ -1356,30 +1651,29 @@
 
                       <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-2 mb-0.5">
-                          <span class="text-xs font-mono text-slate-400">${t.code}</span>
-                          <span class="text-[11px] font-mono px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
-                            ${t.tag}
+                          <span class="text-xs font-mono text-slate-400">${escapeHtml(t.code)}</span>
+                          <span class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                            ${escapeHtml(t.tag)}
                           </span>
                         </div>
                         <p class="text-sm leading-snug ${st === 2 ? 'text-slate-500 dark:text-slate-400 line-through decoration-slate-300 dark:decoration-slate-700' : 'text-slate-800 dark:text-slate-200 font-medium'}">
-                          ${t.title}
+                          ${escapeHtml(t.title)}
                         </p>
                       </div>
                     </div>
 
-                    <!-- Сегментированный переключатель статуса и балл темы -->
                     <div class="flex items-center justify-between sm:justify-end gap-3 pl-8 sm:pl-0 shrink-0">
                       <div class="inline-flex rounded-lg bg-slate-100 dark:bg-slate-900 p-0.5 border border-slate-200/70 dark:border-slate-800 text-[11px] font-medium">
-                        <button onclick="setTopicStatus('${t.id}', 0)"
-                          class="px-2 py-1 rounded-md transition-colors ${st === 0 ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-2xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}">
+                        <button type="button" onclick="setTopicStatus('${t.id}', 0)"
+                          class="px-2 py-1 rounded-md transition-colors ${st === 0 ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}">
                           0%
                         </button>
-                        <button onclick="setTopicStatus('${t.id}', 1)"
-                          class="px-2 py-1 rounded-md transition-colors ${st === 1 ? 'bg-amber-500 text-white shadow-2xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}">
+                        <button type="button" onclick="setTopicStatus('${t.id}', 1)"
+                          class="px-2 py-1 rounded-md transition-colors ${st === 1 ? 'bg-amber-500 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}">
                           Повт.
                         </button>
-                        <button onclick="setTopicStatus('${t.id}', 2)"
-                          class="px-2 py-1 rounded-md transition-colors ${st === 2 ? `${acc.barBg} text-white shadow-2xs` : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}">
+                        <button type="button" onclick="setTopicStatus('${t.id}', 2)"
+                          class="px-2 py-1 rounded-md transition-colors ${st === 2 ? `${acc.barBg} text-white shadow-sm` : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}">
                           100%
                         </button>
                       </div>
@@ -1411,31 +1705,54 @@
       container.innerHTML = html;
     }
 
-    // Переключение вкладок (Темы / Пробники)
+    /**
+     * 8. НАВИГАЦИЯ ПО ВКЛАДКАМ
+     */
     function switchTab(tab) {
+      if (tab === 'trivial' && state.activeSubject !== 'chemistry') {
+        tab = 'topics';
+      }
+      currentTab = tab;
+
       const viewTopics = document.getElementById('view-topics');
       const viewMocks = document.getElementById('view-mocks');
+      const viewTrivial = document.getElementById('view-trivial');
       const btnTopics = document.getElementById('tab-btn-topics');
       const btnMocks = document.getElementById('tab-btn-mocks');
+      const btnTrivial = document.getElementById('tab-btn-trivial');
 
-      const activeBtnClass = 'px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-all bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs';
-      const inactiveBtnClass = 'px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+      const activeBtnClass = 'px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-all whitespace-nowrap bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm';
+      const inactiveBtnClass = 'px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-all whitespace-nowrap text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+
+      viewTopics.classList.add('hidden');
+      viewMocks.classList.add('hidden');
+      viewTrivial.classList.add('hidden');
+
+      btnTopics.className = inactiveBtnClass;
+      btnMocks.className = inactiveBtnClass;
+      if (btnTrivial) {
+        btnTrivial.className = `${state.activeSubject === 'chemistry' ? 'inline-flex' : 'hidden'} items-center gap-1.5 ${inactiveBtnClass}`;
+      }
 
       if (tab === 'topics') {
         viewTopics.classList.remove('hidden');
-        viewMocks.classList.add('hidden');
         btnTopics.className = activeBtnClass;
-        btnMocks.className = inactiveBtnClass;
-      } else {
-        viewTopics.classList.add('hidden');
+      } else if (tab === 'mocks') {
         viewMocks.classList.remove('hidden');
-        btnTopics.className = inactiveBtnClass;
         btnMocks.className = activeBtnClass;
         renderMocksSection();
+      } else if (tab === 'trivial') {
+        viewTrivial.classList.remove('hidden');
+        if (btnTrivial) {
+          btnTrivial.className = `inline-flex items-center gap-1.5 ${activeBtnClass}`;
+        }
+        renderTrivialSection();
       }
     }
 
-    // Предпросмотр перевода первичного/вторичного балла в форме пробника
+    /**
+     * 9. ПРОБНИКИ И ГРАФИК ДИНАМИКИ
+     */
     function updateMockScorePreview() {
       const cfg = getActiveConfig();
       const type = document.getElementById('mock-score-type').value;
@@ -1460,7 +1777,6 @@
       }
     }
 
-    // Добавление пробного экзамена
     function addMockExam(e) {
       e.preventDefault();
       const cfg = getActiveConfig();
@@ -1504,7 +1820,6 @@
       showToast(`Пробник (${cfg.name}) добавлен: ${secondary} баллов`);
     }
 
-    // Удаление пробника
     function deleteMockExam(id) {
       const subjState = getActiveSubjectState();
       subjState.mocks = subjState.mocks.filter(m => m.id !== id);
@@ -1513,7 +1828,6 @@
       showToast('Запись о пробнике удалена');
     }
 
-    // Отрисовка раздела пробников (график + список)
     function renderMocksSection() {
       const cfg = getActiveConfig();
       const acc = cfg.accent;
@@ -1532,7 +1846,7 @@
         avgBadge.textContent = 'Средний балл: —';
         listContainer.innerHTML = `
           <div class="p-8 text-center text-xs text-slate-500 dark:text-slate-400">
-            Пока нет сохранённых пробников по предмету «${cfg.name}». Добавьте первый результат слева, чтобы отслеживать динамику.
+            Пока нет сохранённых пробников по предмету «${escapeHtml(cfg.name)}». Добавьте первый результат слева, чтобы отслеживать динамику.
           </div>
         `;
         return;
@@ -1566,7 +1880,7 @@
                 </span>
                 <div class="text-[11px] font-mono text-slate-400 mt-0.5">${m.primary} / ${cfg.maxPrimary} перв.</div>
               </div>
-              <button onclick="deleteMockExam('${m.id}')" title="Удалить пробник" class="p-1.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <button type="button" onclick="deleteMockExam('${m.id}')" title="Удалить пробник" class="p-1.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                 </svg>
@@ -1577,7 +1891,6 @@
       }).join('');
     }
 
-    // Построение минималистичного SVG-графика прогресса по пробникам
     function renderMockChart() {
       const cfg = getActiveConfig();
       const subjState = getActiveSubjectState();
@@ -1603,9 +1916,8 @@
 
       const getY = (score) => padTop + plotH - (score / 100) * plotH;
 
-      // Горизонтальные линии сетки (0, 36 порог, 60, 80, 100)
       const yTicks = [0, 36, 60, 80, 100];
-      let gridSvg = yTicks.map(val => {
+      const gridSvg = yTicks.map(val => {
         const y = getY(val);
         return `
           <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="${gridColor}" stroke-width="1" />
@@ -1613,7 +1925,6 @@
         `;
       }).join('');
 
-      // Линия текущего прогноза по темам
       const predY = getY(predScore);
       const predLineSvg = `
         <line x1="${padLeft}" y1="${predY}" x2="${width - padRight}" y2="${predY}" stroke="${textColor}" stroke-width="1" stroke-dasharray="4 4" opacity="0.7" />
@@ -1645,7 +1956,7 @@
       const pointsSvg = points.map(p => {
         const shortDate = p.mock.date.slice(5).split('-').reverse().join('.');
         return `
-          <g class="group">
+          <g>
             <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="${dotFill}" stroke="${lineColor}" stroke-width="2.5" />
             <text x="${p.x}" y="${p.y - 9}" text-anchor="middle" fill="${isDark ? '#F1F5F9' : '#0F172A'}" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace">
               ${p.mock.secondary}
@@ -1667,7 +1978,417 @@
       `;
     }
 
-    // Фича: Случайная тема на повторение по активному предмету
+    /**
+     * 10. ТРИВИАЛЬНЫЕ НАЗВАНИЯ (ХИМИЯ): ТРЕНАЖЁР И СПРАВОЧНИК
+     */
+    function getTrivialStatus(id) {
+      const map = getTrivialStatusesMap();
+      return map[id] || 0;
+    }
+
+    function setTrivialStatus(id, newStatus, silent = false) {
+      const map = getTrivialStatusesMap();
+      const prev = map[id] || 0;
+      const status = typeof newStatus === 'number' ? newStatus : (prev + 1) % 3;
+
+      if (status === 0) {
+        delete map[id];
+      } else {
+        map[id] = status;
+        markTodayActive(false);
+      }
+
+      saveState();
+      updateTrivialBadges();
+      renderTrivialList();
+      updateQuizManualStatusUI();
+
+      if (!silent) {
+        const label = status === 2 ? 'Выучено (100%)' : status === 1 ? 'Отмечено на повторение' : 'Статус сброшен';
+        showToast(label);
+      }
+    }
+
+    function updateTrivialBadges() {
+      const total = TRIVIAL_SUBSTANCES.length;
+      let mastered = 0;
+      let review = 0;
+      TRIVIAL_SUBSTANCES.forEach(item => {
+        const st = getTrivialStatus(item.id);
+        if (st === 2) mastered++;
+        else if (st === 1) review++;
+      });
+
+      const tabBadge = document.getElementById('trivial-count-badge');
+      if (tabBadge) tabBadge.textContent = `${mastered}/${total}`;
+
+      const progLabel = document.getElementById('trivial-progress-label');
+      const progPct = document.getElementById('trivial-progress-percent');
+      const progBar = document.getElementById('trivial-progress-bar');
+
+      const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+      if (progLabel) {
+        progLabel.textContent = `Изучено: ${mastered} из ${total}${review > 0 ? ` · На повторении: ${review}` : ''}`;
+      }
+      if (progPct) progPct.textContent = `${pct}%`;
+      if (progBar) progBar.style.width = `${pct}%`;
+    }
+
+    function renderTrivialSection() {
+      updateTrivialBadges();
+      renderTrivialList();
+      if (!currentQuizQuestion) {
+        nextTrivialQuestion();
+      } else {
+        updateQuizManualStatusUI();
+      }
+    }
+
+    function setTrivialQuizMode(mode) {
+      trivialQuizMode = mode;
+      ['name_to_formula', 'formula_to_name', 'mix'].forEach(m => {
+        const btn = document.getElementById(`qmode-${m}`);
+        if (!btn) return;
+        if (m === mode) {
+          btn.className = 'py-1.5 px-2 rounded-md transition-all bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 shadow-sm truncate';
+        } else {
+          btn.className = 'py-1.5 px-2 rounded-md transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white truncate';
+        }
+      });
+      nextTrivialQuestion();
+    }
+
+    function nextTrivialQuestion() {
+      const cat = document.getElementById('trivial-quiz-category')?.value || 'all';
+      const unlearnedOnly = document.getElementById('trivial-quiz-unlearned-only')?.checked || false;
+
+      let pool = TRIVIAL_SUBSTANCES.filter(item => {
+        const catMatch = cat === 'all' || item.category === cat;
+        const st = getTrivialStatus(item.id);
+        const statusMatch = !unlearnedOnly || st < 2;
+        return catMatch && statusMatch;
+      });
+
+      if (pool.length === 0) {
+        if (unlearnedOnly) {
+          showToast('Все вещества в этом разделе уже изучены!');
+          const cb = document.getElementById('trivial-quiz-unlearned-only');
+          if (cb) cb.checked = false;
+          pool = TRIVIAL_SUBSTANCES.filter(item => cat === 'all' || item.category === cat);
+        }
+        if (pool.length === 0) pool = [...TRIVIAL_SUBSTANCES];
+      }
+
+      let candidates = pool;
+      if (currentQuizQuestion && pool.length > 1) {
+        candidates = pool.filter(i => i.id !== currentQuizQuestion.item.id);
+      }
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+
+      const dir = trivialQuizMode === 'mix'
+        ? (Math.random() < 0.5 ? 'name_to_formula' : 'formula_to_name')
+        : trivialQuizMode;
+
+      let sameCatOthers = TRIVIAL_SUBSTANCES.filter(i => i.id !== chosen.id && i.category === chosen.category);
+      if (sameCatOthers.length < 3) {
+        sameCatOthers = TRIVIAL_SUBSTANCES.filter(i => i.id !== chosen.id);
+      }
+      for (let i = sameCatOthers.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [sameCatOthers[i], sameCatOthers[j]] = [sameCatOthers[j], sameCatOthers[i]];
+      }
+      const distractors = sameCatOthers.slice(0, 3);
+
+      const rawOptions = [
+        { item: chosen, isCorrect: true },
+        ...distractors.map(d => ({ item: d, isCorrect: false }))
+      ];
+      for (let i = rawOptions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [rawOptions[i], rawOptions[j]] = [rawOptions[j], rawOptions[i]];
+      }
+
+      currentQuizQuestion = {
+        item: chosen,
+        dir,
+        options: rawOptions,
+        answered: false
+      };
+
+      renderTrivialQuizCard();
+    }
+
+    function renderTrivialQuizCard() {
+      if (!currentQuizQuestion) return;
+      const { item, dir, options } = currentQuizQuestion;
+
+      document.getElementById('quiz-q-category').textContent = TRIVIAL_CATEGORIES[item.category] || 'Химия';
+      const promptEl = document.getElementById('quiz-q-prompt');
+      const mainEl = document.getElementById('quiz-q-main');
+
+      if (dir === 'name_to_formula') {
+        promptEl.textContent = 'Выберите химическую формулу:';
+        mainEl.innerHTML = escapeHtml(item.name);
+        mainEl.className = 'text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white leading-snug break-words';
+      } else {
+        promptEl.textContent = 'Выберите тривиальное название:';
+        mainEl.innerHTML = formatChemFormula(item.formula);
+        mainEl.className = 'text-2xl sm:text-3xl font-bold font-mono tracking-tight text-indigo-600 dark:text-indigo-400 leading-snug break-words';
+      }
+
+      updateQuizManualStatusUI();
+
+      const feedbackBox = document.getElementById('quiz-feedback-box');
+      feedbackBox.classList.add('hidden');
+
+      const optsContainer = document.getElementById('quiz-options-container');
+      optsContainer.innerHTML = options.map((opt, idx) => {
+        const contentHtml = dir === 'name_to_formula'
+          ? `<span class="font-mono font-semibold text-sm sm:text-base">${formatChemFormula(opt.item.formula)}</span>`
+          : `<span class="font-medium text-xs sm:text-sm">${escapeHtml(opt.item.name)}</span>`;
+
+        return `
+          <button type="button" onclick="answerTrivialQuiz(${idx})" id="qopt-${idx}"
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 hover:border-indigo-500 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30 transition-all flex items-center gap-3 group">
+            <span class="qopt-num w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 group-hover:bg-indigo-600 group-hover:text-white text-slate-500 dark:text-slate-400 font-mono font-semibold text-xs flex items-center justify-center shrink-0 transition-colors">
+              ${idx + 1}
+            </span>
+            <div class="min-w-0 flex-1 text-slate-800 dark:text-slate-200">
+              ${contentHtml}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function answerTrivialQuiz(selectedIdx) {
+      if (!currentQuizQuestion || currentQuizQuestion.answered) return;
+      currentQuizQuestion.answered = true;
+
+      const { item, options } = currentQuizQuestion;
+      const chosenOpt = options[selectedIdx];
+      const isCorrect = chosenOpt && chosenOpt.isCorrect;
+
+      options.forEach((opt, idx) => {
+        const btn = document.getElementById(`qopt-${idx}`);
+        const num = btn.querySelector('.qopt-num');
+        btn.disabled = true;
+
+        if (opt.isCorrect) {
+          btn.className = 'w-full text-left px-3.5 py-2.5 rounded-xl border border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-100 transition-all flex items-center gap-3';
+          num.className = 'qopt-num w-6 h-6 rounded-lg bg-emerald-600 text-white font-mono font-bold text-xs flex items-center justify-center shrink-0';
+          num.textContent = '✓';
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.className = 'w-full text-left px-3.5 py-2.5 rounded-xl border border-rose-500 bg-rose-50/80 dark:bg-rose-950/50 text-rose-900 dark:text-rose-100 transition-all flex items-center gap-3';
+          num.className = 'qopt-num w-6 h-6 rounded-lg bg-rose-600 text-white font-mono font-bold text-xs flex items-center justify-center shrink-0';
+          num.textContent = '✕';
+        } else {
+          btn.className = 'w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200/70 dark:border-slate-800/70 bg-slate-50/50 dark:bg-slate-900/30 opacity-55 transition-all flex items-center gap-3';
+        }
+      });
+
+      const prevSt = getTrivialStatus(item.id);
+      if (isCorrect) {
+        trivialQuizSessionStreak++;
+        const nextSt = Math.min(2, prevSt + 1);
+        setTrivialStatus(item.id, nextSt, true);
+      } else {
+        trivialQuizSessionStreak = 0;
+        setTrivialStatus(item.id, 1, true);
+      }
+
+      document.getElementById('quiz-session-streak').textContent = `Серия: ${trivialQuizSessionStreak}`;
+
+      const fbBox = document.getElementById('quiz-feedback-box');
+      const fbTitle = document.getElementById('quiz-feedback-title');
+      const fbSys = document.getElementById('quiz-feedback-systematic');
+      const fbHint = document.getElementById('quiz-feedback-hint');
+
+      if (isCorrect) {
+        fbBox.className = 'p-3.5 rounded-xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/60 dark:bg-emerald-950/30 text-xs space-y-2';
+        fbTitle.className = 'font-semibold text-emerald-700 dark:text-emerald-400 mb-0.5';
+        fbTitle.textContent = 'Верно!';
+      } else {
+        fbBox.className = 'p-3.5 rounded-xl border border-rose-200 dark:border-rose-800/60 bg-rose-50/60 dark:bg-rose-950/30 text-xs space-y-2';
+        fbTitle.className = 'font-semibold text-rose-700 dark:text-rose-400 mb-0.5';
+        fbTitle.textContent = 'Ошибка — добавлено в «Повторить»';
+      }
+
+      fbSys.innerHTML = `${escapeHtml(item.name)} — <span class="font-mono font-semibold text-indigo-600 dark:text-indigo-400">${formatChemFormula(item.formula)}</span> (${escapeHtml(item.systematic)})`;
+      fbHint.textContent = item.hint;
+      fbBox.classList.remove('hidden');
+    }
+
+    function setCurrentQuizItemStatus(st) {
+      if (!currentQuizQuestion) return;
+      setTrivialStatus(currentQuizQuestion.item.id, st, false);
+    }
+
+    function updateQuizManualStatusUI() {
+      if (!currentQuizQuestion) return;
+      const st = getTrivialStatus(currentQuizQuestion.item.id);
+      [0, 1, 2].forEach(val => {
+        const btn = document.getElementById(`qst-${val}`);
+        if (!btn) return;
+        if (st === val) {
+          btn.className = val === 2
+            ? 'px-1.5 py-0.5 rounded bg-indigo-600 text-white transition-colors'
+            : val === 1
+            ? 'px-1.5 py-0.5 rounded bg-amber-500 text-white transition-colors'
+            : 'px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white transition-colors';
+        } else {
+          btn.className = 'px-1.5 py-0.5 rounded text-slate-500 hover:text-slate-800 dark:hover:text-slate-300 transition-colors';
+        }
+      });
+    }
+
+    function setTrivialStatusFilter(filter) {
+      trivialStatusFilter = filter;
+      document.querySelectorAll('.tfilter-chip').forEach(btn => {
+        if (btn.dataset.tfilter === filter) {
+          btn.className = 'tfilter-chip px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap bg-slate-900 text-white dark:bg-white dark:text-slate-900';
+        } else {
+          btn.className = 'tfilter-chip px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800';
+        }
+      });
+      renderTrivialList();
+    }
+
+    function toggleHideFormulas() {
+      hideTrivialFormulas = !hideTrivialFormulas;
+      const btn = document.getElementById('toggle-hide-formulas-btn');
+      const label = document.getElementById('hide-formulas-label');
+      if (hideTrivialFormulas) {
+        label.textContent = 'Показать формулы';
+        btn.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-indigo-500 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 transition-colors';
+      } else {
+        label.textContent = 'Скрыть формулы';
+        btn.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-indigo-500 transition-colors';
+      }
+      renderTrivialList();
+    }
+
+    function renderTrivialList() {
+      const container = document.getElementById('trivial-list-container');
+      if (!container) return;
+
+      const query = (document.getElementById('trivial-search')?.value || '').trim().toLowerCase();
+      const catFilter = document.getElementById('trivial-cat-filter')?.value || 'all';
+      const categoriesOrder = ['salts', 'oxides_acids_gases', 'organic'];
+      let html = '';
+      let totalMatched = 0;
+
+      categoriesOrder.forEach(catKey => {
+        if (catFilter !== 'all' && catFilter !== catKey) return;
+
+        const items = TRIVIAL_SUBSTANCES.filter(item => {
+          if (item.category !== catKey) return false;
+          const st = getTrivialStatus(item.id);
+          const stMatch =
+            trivialStatusFilter === 'all' ||
+            (trivialStatusFilter === 'unstarted' && st === 0) ||
+            (trivialStatusFilter === 'review' && st === 1) ||
+            (trivialStatusFilter === 'mastered' && st === 2);
+
+          const qMatch = !query ||
+            item.name.toLowerCase().includes(query) ||
+            item.formula.toLowerCase().includes(query) ||
+            item.systematic.toLowerCase().includes(query);
+
+          return stMatch && qMatch;
+        });
+
+        if (items.length === 0) return;
+        totalMatched += items.length;
+
+        const catMastered = items.filter(i => getTrivialStatus(i.id) === 2).length;
+        const secCollapseKey = `trivial-${catKey}`;
+        const isCollapsed = !!state.subjects.chemistry?.collapsedSections?.[secCollapseKey] && !query;
+
+        html += `
+          <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+            <button type="button" onclick="toggleTrivialSection('${secCollapseKey}')"
+              class="w-full px-4 py-3 bg-slate-50/80 dark:bg-slate-900/60 border-b ${isCollapsed ? 'border-transparent' : 'border-slate-200/80 dark:border-slate-800'} flex items-center justify-between gap-2 text-left hover:bg-slate-100/70 dark:hover:bg-slate-800/40 transition-colors">
+              <div class="flex items-center gap-2 min-w-0">
+                <svg class="w-4 h-4 text-slate-400 shrink-0 transition-transform ${isCollapsed ? '-rotate-90' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+                <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider truncate">${TRIVIAL_CATEGORIES[catKey]}</span>
+              </div>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 tabular-nums shrink-0">${catMastered} / ${items.length}</span>
+            </button>
+
+            <div class="${isCollapsed ? 'hidden' : 'divide-y divide-slate-100 dark:divide-slate-800/80'}">
+              ${items.map(item => {
+                const st = getTrivialStatus(item.id);
+                const blurStyle = hideTrivialFormulas
+                  ? 'filter: blur(5px); cursor: pointer; user-select: none;'
+                  : '';
+
+                return `
+                  <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-slate-50/60 dark:hover:bg-slate-800/20 transition-colors">
+                    <div class="min-w-0 flex-1">
+                      <div class="flex flex-wrap items-baseline gap-2">
+                        <span class="text-sm font-semibold ${st === 2 ? 'text-slate-500 dark:text-slate-400' : 'text-slate-900 dark:text-slate-100'}">
+                          ${escapeHtml(item.name)}
+                        </span>
+                        <span onclick="this.style.filter='none'" title="${hideTrivialFormulas ? 'Нажмите, чтобы открыть формулу' : ''}"
+                          style="${blurStyle}"
+                          class="font-mono text-xs sm:text-sm font-bold px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/50 transition-all">
+                          ${formatChemFormula(item.formula)}
+                        </span>
+                      </div>
+                      <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                        ${escapeHtml(item.systematic)}
+                      </div>
+                    </div>
+
+                    <div class="inline-flex self-start sm:self-center rounded-lg bg-slate-100 dark:bg-slate-900 p-0.5 border border-slate-200/70 dark:border-slate-800 text-[11px] font-medium shrink-0">
+                      <button type="button" onclick="setTrivialStatus('${item.id}', 0)"
+                        class="px-2 py-1 rounded-md transition-colors ${st === 0 ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}">
+                        0%
+                      </button>
+                      <button type="button" onclick="setTrivialStatus('${item.id}', 1)"
+                        class="px-2 py-1 rounded-md transition-colors ${st === 1 ? 'bg-amber-500 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}">
+                        Повт.
+                      </button>
+                      <button type="button" onclick="setTrivialStatus('${item.id}', 2)"
+                        class="px-2 py-1 rounded-md transition-colors ${st === 2 ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}">
+                        100%
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      if (totalMatched === 0) {
+        html = `
+          <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-8 text-center">
+            <p class="text-sm font-medium text-slate-700 dark:text-slate-300">Вещества по вашему запросу не найдены</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Попробуйте изменить поисковый запрос или сбросить фильтры.</p>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function toggleTrivialSection(key) {
+      if (!state.subjects.chemistry.collapsedSections) {
+        state.subjects.chemistry.collapsedSections = {};
+      }
+      state.subjects.chemistry.collapsedSections[key] = !state.subjects.chemistry.collapsedSections[key];
+      saveState();
+      renderTrivialList();
+    }
+
+    /**
+     * 11. МОДАЛЬНЫЕ ОКНА, ЭКСПОРТ / ИМПОРТ И ГОРЯЧИЕ КЛАВИШИ
+     */
     function pickRandomReviewTopic() {
       const cfg = getActiveConfig();
       const subjState = getActiveSubjectState();
@@ -1705,15 +2426,16 @@
       openModal('random-topic-modal');
     }
 
-    // Управление модальными окнами
     function openModal(id) {
       const el = document.getElementById(id);
+      if (!el) return;
       el.classList.remove('hidden');
       el.classList.add('flex');
     }
 
     function closeModal(id) {
       const el = document.getElementById(id);
+      if (!el) return;
       el.classList.add('hidden');
       el.classList.remove('flex');
     }
@@ -1743,7 +2465,6 @@
       openModal('data-modal');
     }
 
-    // Экспорт данных обоих предметов в JSON
     function exportData() {
       const dataStr = JSON.stringify(state, null, 2);
       const blob = new Blob([dataStr], { type: 'application/json' });
@@ -1756,7 +2477,6 @@
       showToast('Резервная копия (Биология + Химия) скачана');
     }
 
-    // Импорт данных из JSON (поддерживает и формат v2, и старый формат v1 только по биологии)
     function importData(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -1767,25 +2487,27 @@
           if (!imported || typeof imported !== 'object') throw new Error('Invalid JSON');
 
           if (imported.subjects && typeof imported.subjects === 'object') {
-            // Новый формат v2 (Биология + Химия)
+            const chem = {
+              ...createDefaultSubjectState(true),
+              ...(imported.subjects.chemistry || {})
+            };
+            if (imported.trivialStatuses && typeof imported.trivialStatuses === 'object') {
+              chem.trivialStatuses = { ...imported.trivialStatuses, ...chem.trivialStatuses };
+            }
             state = {
-              ...structuredClone(defaultState),
+              ...createDefaultState(),
               ...imported,
               activeSubject: SUBJECTS_CONFIG[imported.activeSubject] ? imported.activeSubject : 'biology',
               subjects: {
                 biology: {
-                  ...createDefaultSubjectState(),
+                  ...createDefaultSubjectState(false),
                   ...(imported.subjects.biology || {})
                 },
-                chemistry: {
-                  ...createDefaultSubjectState(),
-                  ...(imported.subjects.chemistry || {})
-                }
+                chemistry: chem
               }
             };
           } else if (imported.topicStatuses || imported.mocks) {
-            // Обратная совместимость со старыми файлами v1 (только Биология)
-            const nextState = structuredClone(defaultState);
+            const nextState = createDefaultState();
             nextState.subjects.biology = {
               topicStatuses: imported.topicStatuses || {},
               targetScore: typeof imported.targetScore === 'number' ? imported.targetScore : 85,
@@ -1814,7 +2536,6 @@
       event.target.value = '';
     }
 
-    // Двухэтапный сброс без confirm()
     function handleResetClick() {
       const btn = document.getElementById('reset-confirm-btn');
       if (btn.dataset.armed !== 'true') {
@@ -1830,9 +2551,10 @@
         clearTimeout(resetConfirmTimeout);
         const keepTheme = state.theme;
         const keepSubject = state.activeSubject;
-        state = structuredClone(defaultState);
+        state = createDefaultState();
         state.theme = keepTheme;
         state.activeSubject = keepSubject;
+        currentQuizQuestion = null;
         saveState();
         applySubjectThemeAndLabels();
         updateAllUI();
@@ -1843,27 +2565,50 @@
       }
     }
 
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
     function updateAllUI() {
       updateDashboard();
       renderTopics();
       renderMocksSection();
+      updateTrivialBadges();
+      if (currentTab === 'trivial') {
+        renderTrivialSection();
+      }
     }
 
-    // Инициализация при загрузке
-    window.addEventListener('DOMContentLoaded', () => {
-      applyTheme();
-      applySubjectThemeAndLabels();
-      document.getElementById('mock-date').value = getTodayStr();
-      updateAllUI();
+    document.addEventListener('keydown', (e) => {
+      if (state.activeSubject !== 'chemistry' || currentTab !== 'trivial') return;
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+      if (currentQuizQuestion && !currentQuizQuestion.answered && ['1', '2', '3', '4'].includes(e.key)) {
+        const idx = parseInt(e.key, 10) - 1;
+        if (currentQuizQuestion.options[idx]) {
+          answerTrivialQuiz(idx);
+        }
+      } else if (currentQuizQuestion && currentQuizQuestion.answered && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        nextTrivialQuestion();
+      }
     });
+
+    // Безопасная инициализация приложения
+    function initApp() {
+      try {
+        applyTheme();
+        applySubjectThemeAndLabels();
+        const mockDateInput = document.getElementById('mock-date');
+        if (mockDateInput) mockDateInput.value = getTodayStr();
+        updateAllUI();
+      } catch (err) {
+        console.error('Ошибка инициализации трекера:', err);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>
