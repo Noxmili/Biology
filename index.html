@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Биология ЕГЭ — Трекер подготовки</title>
+  <title>ЕГЭ Биология и Химия 2026 — Трекер подготовки</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,16 +16,6 @@
           fontFamily: {
             sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            brand: {
-              50: '#ecfdf5',
-              100: '#d1fae5',
-              500: '#10b981',
-              600: '#059669',
-              700: '#047857',
-              900: '#064e3b',
-            }
           }
         }
       }
@@ -63,36 +53,54 @@
 
   <!-- Верхняя навигационная панель -->
   <header class="sticky top-0 z-30 bg-white/90 dark:bg-[#0F1521]/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-mono font-bold text-sm tracking-tighter">
-          БИО
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="font-semibold text-sm sm:text-base tracking-tight">ЕГЭ Биология <span class="text-slate-400 dark:text-slate-500 font-normal">2026</span></h1>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-              Кодификатор ФИПИ
-            </span>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
+      
+      <!-- Левая часть: Бейдж, заголовок и переключатель предметов -->
+      <div class="flex items-center gap-2.5 sm:gap-4 min-w-0">
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div id="header-subject-badge" class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-mono font-bold text-xs tracking-tighter transition-colors">
+            БИО
           </div>
+          <div class="hidden md:block">
+            <div class="flex items-center gap-2">
+              <h1 id="header-subject-title" class="font-semibold text-sm sm:text-base tracking-tight">ЕГЭ Биология <span class="text-slate-400 dark:text-slate-500 font-normal">2026</span></h1>
+              <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                Кодификатор ФИПИ
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Переключатель предметов: Биология / Химия -->
+        <div class="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800" role="tablist" aria-label="Выбор предмета">
+          <button onclick="switchSubject('biology')" id="subj-btn-biology"
+            class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span>Биология</span>
+          </button>
+          <button onclick="switchSubject('chemistry')" id="subj-btn-chemistry"
+            class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+            <span class="w-2 h-2 rounded-full bg-indigo-500 opacity-60" id="subj-dot-chemistry"></span>
+            <span>Химия</span>
+          </button>
         </div>
       </div>
 
-      <!-- Быстрые действия в шапке -->
-      <div class="flex items-center gap-2">
+      <!-- Правая часть: Быстрые действия в шапке -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <!-- Серия дней компактно -->
         <button onclick="markTodayActive(true)" id="header-streak-btn" title="Нажмите, чтобы отметить сегодняшнее занятие"
-          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-emerald-500/50">
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700">
           <svg id="streak-flame-icon" class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12.95 2.45a.75.75 0 0 0-1.26-.15c-1.73 2.09-3.94 4.82-5.13 7.51-.84 1.88-1.15 3.74-.74 5.56.66 2.94 3.16 5.13 6.18 5.13 3.45 0 6.25-2.8 6.25-6.25 0-2.16-.96-4.14-2.29-5.85-.86-1.1-1.82-2.12-2.61-2.96l-.4-.43v-2.56Z"/>
           </svg>
           <span class="font-mono font-semibold tabular-nums" id="header-streak-count">0</span>
-          <span class="hidden md:inline text-slate-500 dark:text-slate-400">дн.</span>
+          <span class="hidden lg:inline text-slate-500 dark:text-slate-400">дн.</span>
         </button>
 
         <!-- Кнопка случайной темы на повторение -->
         <button onclick="pickRandomReviewTopic()" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
-          <svg class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg id="random-btn-icon" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
           <span>Повторить тему</span>
@@ -121,13 +129,23 @@
   <!-- Основной контейнер -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
 
+    <!-- Мобильный подзаголовок активного предмета -->
+    <div class="flex md:hidden items-center justify-between bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5">
+      <div class="flex items-center gap-2">
+        <span id="mobile-subject-title" class="text-sm font-semibold">ЕГЭ Биология 2026</span>
+      </div>
+      <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+        Кодификатор ФИПИ
+      </span>
+    </div>
+
     <!-- Верхний дашборд: 4 ключевые метрики -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <!-- Карточка 1: Прогноз балла ЕГЭ -->
       <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Прогноз балла ЕГЭ</span>
-          <span class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-200/70 dark:border-emerald-800/50">
+          <span id="predicted-badge" class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-200/70 dark:border-emerald-800/50 transition-colors">
             из 100
           </span>
         </div>
@@ -150,11 +168,11 @@
       <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Целевой балл</span>
-          <button onclick="editTargetScore()" class="text-xs text-emerald-600 dark:text-emerald-400 hover:underline font-medium">
+          <button id="edit-target-btn" onclick="editTargetScore()" class="text-xs text-emerald-600 dark:text-emerald-400 hover:underline font-medium transition-colors">
             Изменить
           </button>
         </div>
-        <div class="mt-3 flex items-baseline justify-between">
+        <div class="mt-3 flex items-baseline justify-between gap-2">
           <div class="flex items-baseline gap-2">
             <span id="target-score-display" class="text-3xl sm:text-4xl font-bold font-mono tracking-tight tabular-nums">85</span>
             <span class="text-xs text-slate-500 dark:text-slate-400">цель</span>
@@ -202,7 +220,7 @@
       </div>
     </section>
 
-    <!-- Навигация по вкладкам (Кодификатор тем / Пробники и аналитика) -->
+    <!-- Навигация по вкладкам раздела (Кодификатор тем / Пробники и аналитика) -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
       <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-lg self-start border border-slate-200/70 dark:border-slate-800">
         <button onclick="switchTab('topics')" id="tab-btn-topics" class="px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-all bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs">
@@ -216,7 +234,7 @@
 
       <!-- Мобильная кнопка случайной темы -->
       <button onclick="pickRandomReviewTopic()" class="sm:hidden flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200">
-        <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg id="mobile-random-icon" class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
         </svg>
         <span>Случайная тема на повторение</span>
@@ -263,7 +281,7 @@
       <!-- Правая колонка (4/12): Аналитика по разделам и Топ-темы по весу -->
       <aside class="lg:col-span-4 space-y-4">
         
-        <!-- Прогресс по 7 разделам ФИПИ -->
+        <!-- Прогресс по разделам ФИПИ -->
         <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5">
           <div class="flex items-center justify-between mb-4">
             <h2 class="text-sm font-semibold tracking-tight">Прогресс по разделам</h2>
@@ -302,7 +320,7 @@
             <span><strong>В процессе / Повторить</strong> — 50% от веса темы</span>
           </div>
           <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>
+            <span id="legend-mastered-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>
             <span><strong>Знаю на 100%</strong> — полный вес темы в балл ЕГЭ</span>
           </div>
         </div>
@@ -315,7 +333,7 @@
         
         <!-- Форма добавления пробника (4/12) -->
         <div class="lg:col-span-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5">
-          <h2 class="text-sm font-semibold tracking-tight mb-4">Добавить результат пробника</h2>
+          <h2 id="mock-form-title" class="text-sm font-semibold tracking-tight mb-4">Добавить результат пробника</h2>
           <form id="mock-form" onsubmit="addMockExam(event)" class="space-y-3.5">
             <div>
               <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Дата написания</label>
@@ -334,7 +352,7 @@
                 <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Тип ввода</label>
                 <select id="mock-score-type" onchange="updateMockScorePreview()"
                   class="w-full px-2.5 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:border-emerald-600">
-                  <option value="primary">Первичный (0–57)</option>
+                  <option value="primary" id="mock-primary-option">Первичный (0–57)</option>
                   <option value="secondary">Вторичный (0–100)</option>
                 </select>
               </div>
@@ -357,7 +375,7 @@
                 class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:border-emerald-600"></textarea>
             </div>
 
-            <button type="submit" class="w-full py-2 px-4 rounded-lg text-sm font-medium bg-emerald-600 hover:bg-emerald-700 text-white transition-colors">
+            <button type="submit" id="mock-submit-btn" class="w-full py-2 px-4 rounded-lg text-sm font-medium bg-emerald-600 hover:bg-emerald-700 text-white transition-colors">
               Сохранить результат
             </button>
           </form>
@@ -375,7 +393,7 @@
               </div>
               <div class="flex items-center gap-4 text-xs">
                 <div class="flex items-center gap-1.5">
-                  <span class="w-3 h-0.5 bg-emerald-600 inline-block"></span>
+                  <span id="chart-legend-line" class="w-3 h-0.5 bg-emerald-600 inline-block"></span>
                   <span class="text-slate-600 dark:text-slate-300">Пробники</span>
                 </div>
                 <div class="flex items-center gap-1.5">
@@ -411,7 +429,7 @@
   <div id="random-topic-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
     <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl max-w-md w-full p-6 shadow-xl">
       <div class="flex items-center justify-between mb-3">
-        <span class="text-xs font-medium uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Экспресс-повторение</span>
+        <span id="random-modal-label" class="text-xs font-medium uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Экспресс-повторение</span>
         <button onclick="closeModal('random-topic-modal')" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
@@ -437,14 +455,14 @@
   <!-- Модальное окно: Редактирование целевого балла -->
   <div id="target-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
     <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl max-w-sm w-full p-6 shadow-xl">
-      <h3 class="text-base font-semibold mb-1">Целевой балл ЕГЭ</h3>
+      <h3 id="target-modal-title" class="text-base font-semibold mb-1">Целевой балл ЕГЭ</h3>
       <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Укажите желаемый результат (от 36 до 100 баллов):</p>
       <input type="number" id="target-input" min="36" max="100" class="w-full px-3 py-2 text-lg font-mono bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:border-emerald-600 mb-4" />
       <div class="flex justify-end gap-2">
         <button onclick="closeModal('target-modal')" class="px-3.5 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
           Отмена
         </button>
-        <button onclick="saveTargetScore()" class="px-4 py-2 rounded-lg text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white">
+        <button id="target-save-btn" onclick="saveTargetScore()" class="px-4 py-2 rounded-lg text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white">
           Сохранить
         </button>
       </div>
@@ -455,13 +473,13 @@
   <div id="data-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
     <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl max-w-md w-full p-6 shadow-xl space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-semibold">Управление данными</h3>
+        <h3 class="text-base font-semibold">Управление данными (Биология + Химия)</h3>
         <button onclick="closeModal('data-modal')" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
       <p class="text-xs text-slate-500 dark:text-slate-400">
-        Весь прогресс автоматически сохраняется в вашем браузере. Вы можете скачать резервную копию в JSON или перенести данные на другое устройство.
+        Весь прогресс по обоим предметам автоматически сохраняется в браузере. Резервная копия JSON включает данные и по Биологии, и по Химии (также поддерживается импорт старых копий только по биологии).
       </p>
       <div class="grid grid-cols-2 gap-2.5">
         <button onclick="exportData()" class="py-2 px-3 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 flex items-center justify-center gap-1.5">
@@ -473,7 +491,7 @@
         </label>
       </div>
       <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <span class="text-xs text-slate-500">Очистить весь прогресс:</span>
+        <span class="text-xs text-slate-500">Очистить прогресс обоих предметов:</span>
         <button id="reset-confirm-btn" onclick="handleResetClick()" class="px-3 py-1.5 rounded-lg text-xs font-medium text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/50 border border-rose-200 dark:border-rose-900/50 transition-colors">
           Сбросить данные
         </button>
@@ -483,122 +501,253 @@
 
   <script>
     /**
-     * КОДИФИКАТОР ТЕМ ЕГЭ ПО БИОЛОГИИ (ФИПИ)
-     * 7 разделов, 40 ключевых тем.
-     * Сумма весов (weight) всех 40 тем строго равна 100.0 вторичным баллам ЕГЭ.
+     * КОНФИГУРАЦИЯ ПРЕДМЕТОВ (БИОЛОГИЯ И ХИМИЯ)
+     * Включает кодификаторы ФИПИ 2026 (сумма весов тем каждого предмета = 100.0 б.),
+     * официальные шкалы перевода первичных баллов во вторичные и акцентные стили.
      */
-    const CODIFIER_DATA = [
-      {
-        id: 'sec-1',
-        code: 'Раздел 1',
-        title: 'Биология как наука. Методы научного познания',
-        topics: [
-          { id: 't-1-1', code: '1.1', title: 'Биология как наука. Уровни организации живой природы и свойства живого', weight: 1.5, tag: 'Линия 1, 2' },
-          { id: 't-1-2', code: '1.2', title: 'Методы научного познания в биологии (цитологические, генетические, биохимические)', weight: 2.0, tag: 'Линия 1, 22' },
-          { id: 't-1-3', code: '1.3', title: 'Планирование биологического эксперимента: нулевая гипотеза, отрицательный контроль', weight: 3.5, tag: 'Линия 22–23' },
+    const SUBJECTS_CONFIG = {
+      biology: {
+        id: 'biology',
+        badge: 'БИО',
+        name: 'Биология',
+        fullTitle: 'ЕГЭ Биология',
+        maxPrimary: 57,
+        searchPlaceholder: 'Поиск по темам (например: Митоз, Фотосинтез, Кровь...)',
+        sourcePlaceholder: 'Например: Рохлов Вар. 4 / СтатГрад',
+        notesPlaceholder: 'Ошибся в 24 задании на цикл папоротника и в задаче на закон Харди-Вайнберга...',
+        accent: {
+          hex: '#059669',
+          badgeBg: 'bg-emerald-600',
+          btnBg: 'bg-emerald-600 hover:bg-emerald-700',
+          barBg: 'bg-emerald-600',
+          barBgDual: 'bg-emerald-600 dark:bg-emerald-500',
+          text: 'text-emerald-600 dark:text-emerald-400',
+          pillBg: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border-emerald-200/70 dark:border-emerald-800/50',
+          softPill: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400',
+          heatmapCell: 'bg-emerald-500 dark:bg-emerald-500 border-emerald-600/30',
+          checkinDone: 'w-full py-1.5 px-3 rounded-lg text-xs font-medium transition-colors bg-slate-100 dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60',
+          borderHover: 'hover:border-emerald-500',
+          focusBorder: 'focus:border-emerald-600 dark:focus:border-emerald-500',
+          checkboxDone: 'bg-emerald-600 border-emerald-600 text-white'
+        },
+        // Шкала перевода первичных баллов ЕГЭ по биологии (0–57) во вторичные (0–100)
+        scale: [
+          0, 3, 5, 8, 10, 13, 15, 18, 20, 23, 25, 28, 30, 33, 35, 36, 38, 39, 41, 42,
+          44, 45, 47, 48, 50, 51, 53, 54, 56, 57, 59, 60, 62, 63, 65, 66, 68, 69, 71,
+          72, 74, 75, 77, 78, 80, 81, 83, 84, 86, 87, 89, 90, 92, 94, 96, 98, 99, 100
+        ],
+        // 7 разделов, 40 тем, сумма весов строго 100.0
+        codifier: [
+          {
+            id: 'sec-1',
+            code: 'Раздел 1',
+            title: 'Биология как наука. Методы научного познания',
+            topics: [
+              { id: 't-1-1', code: '1.1', title: 'Биология как наука. Уровни организации живой природы и свойства живого', weight: 1.5, tag: 'Линия 1, 2' },
+              { id: 't-1-2', code: '1.2', title: 'Методы научного познания в биологии (цитологические, генетические, биохимические)', weight: 2.0, tag: 'Линия 1, 22' },
+              { id: 't-1-3', code: '1.3', title: 'Планирование биологического эксперимента: нулевая гипотеза, отрицательный контроль', weight: 3.5, tag: 'Линия 22–23' },
+            ]
+          },
+          {
+            id: 'sec-2',
+            code: 'Раздел 2',
+            title: 'Клетка как биологическая система',
+            topics: [
+              { id: 't-2-1', code: '2.1', title: 'Химический состав клетки: вода, минеральные соли, углеводы и липиды', weight: 2.0, tag: 'Линия 5–8' },
+              { id: 't-2-2', code: '2.2', title: 'Белки: уровни организации, функции, денатурация. Ферменты и их свойства', weight: 2.5, tag: 'Линия 5–8, 24' },
+              { id: 't-2-3', code: '2.3', title: 'Нуклеиновые кислоты (ДНК, виды РНК), АТФ. Принцип комплементарности', weight: 2.5, tag: 'Линия 3, 27' },
+              { id: 't-2-4', code: '2.4', title: 'Строение клетки: мембрана, транспорт веществ, немембранные и мембранные органоиды', weight: 3.0, tag: 'Линия 5–8, 24' },
+              { id: 't-2-5', code: '2.5', title: 'Сравнение клеток прокариот и эукариот (растения, животные, грибы). Вирусы', weight: 2.5, tag: 'Линия 5–8' },
+              { id: 't-2-6', code: '2.6', title: 'Энергетический обмен (гликолиз, клеточное дыхание) и брожение', weight: 3.0, tag: 'Линия 5–8, 24' },
+              { id: 't-2-7', code: '2.7', title: 'Фотосинтез (световая и темновая фазы) и хемосинтез', weight: 3.0, tag: 'Линия 5–8, 24' },
+              { id: 't-2-8', code: '2.8', title: 'Биосинтез белка: транскрипция, трансляция, свойства генетического кода (задачи 27)', weight: 4.0, tag: 'Линия 3, 27' },
+              { id: 't-2-9', code: '2.9', title: 'Жизненный цикл клетки. Митоз и мейоз: фазы, набор хромосом и ДНК (nc)', weight: 3.5, tag: 'Линия 3, 27' },
+            ]
+          },
+          {
+            id: 'sec-3',
+            code: 'Раздел 3',
+            title: 'Организм как биологическая система',
+            topics: [
+              { id: 't-3-1', code: '3.1', title: 'Формы размножения организмов. Гаметогенез и оплодотворение', weight: 2.5, tag: 'Линия 5–8, 27' },
+              { id: 't-3-2', code: '3.2', title: 'Онтогенез: эмбриональное и постэмбриональное развитие. Зародышевые листки', weight: 2.5, tag: 'Линия 5–8, 24' },
+              { id: 't-3-3', code: '3.3', title: 'Законы Г. Менделя: моногибридное, дигибридное и анализирующее скрещивание', weight: 2.5, tag: 'Линия 4, 28' },
+              { id: 't-3-4', code: '3.4', title: 'Сцепленное наследование (закон Т. Моргана) и кроссинговер', weight: 3.5, tag: 'Линия 4, 28' },
+              { id: 't-3-5', code: '3.5', title: 'Генетика пола, наследование, сцепленное с полом. Родословные', weight: 3.5, tag: 'Линия 4, 28' },
+              { id: 't-3-6', code: '3.6', title: 'Изменчивость: модификационная (норма реакции), комбинативная и мутационная', weight: 2.5, tag: 'Линия 5–8' },
+              { id: 't-3-7', code: '3.7', title: 'Селекция растений, животных и микроорганизмов. Биотехнология и генная инженерия', weight: 2.0, tag: 'Линия 5–8' },
+            ]
+          },
+          {
+            id: 'sec-4',
+            code: 'Раздел 4',
+            title: 'Система и многообразие органического мира',
+            topics: [
+              { id: 't-4-1', code: '4.1', title: 'Систематика. Бактерии и Грибы (особенности строения, питания, лишайники)', weight: 2.0, tag: 'Линия 9–12' },
+              { id: 't-4-2', code: '4.2', title: 'Ткани и вегетативные органы растений (корень, побег, лист, видоизменения)', weight: 2.5, tag: 'Линия 9–12, 25' },
+              { id: 't-4-3', code: '4.3', title: 'Генеративные органы покрытосеменных (цветок, плод, семя). Двойное оплодотворение', weight: 2.0, tag: 'Линия 9–12' },
+              { id: 't-4-4', code: '4.4', title: 'Жизненные циклы растений: водоросли, мхи, папоротники, голосеменные, покрытосеменные', weight: 3.5, tag: 'Линия 9–12, 27' },
+              { id: 't-4-5', code: '4.5', title: 'Беспозвоночные: Простейшие, Кишечнополостные, Плоские, Круглые и Кольчатые черви', weight: 2.5, tag: 'Линия 9–12, 25' },
+              { id: 't-4-6', code: '4.6', title: 'Моллюски и Членистоногие (Ракообразные, Паукообразные, Насекомые)', weight: 2.5, tag: 'Линия 9–12, 25' },
+              { id: 't-4-7', code: '4.7', title: 'Хордовые: Рыбы, Земноводные, Пресмыкающиеся, Птицы и Млекопитающие', weight: 3.0, tag: 'Линия 9–12, 25' },
+            ]
+          },
+          {
+            id: 'sec-5',
+            code: 'Раздел 5',
+            title: 'Организм человека и его здоровье',
+            topics: [
+              { id: 't-5-1', code: '5.1', title: 'Ткани человека (эпителиальная, соединительная, мышечная, нервная). Опорно-двигательная система', weight: 2.5, tag: 'Линия 13–16' },
+              { id: 't-5-2', code: '5.2', title: 'Внутренняя среда организма: кровь, лимфа, тканевая жидкость. Иммунитет и группы крови', weight: 2.5, tag: 'Линия 13–16, 25' },
+              { id: 't-5-3', code: '5.3', title: 'Сердечно-сосудистая система: строение сердца, круги кровообращения, регуляция', weight: 2.5, tag: 'Линия 13–16, 25' },
+              { id: 't-5-4', code: '5.4', title: 'Дыхательная и выделительная системы (механизм вдоха, образование мочи в нефроне)', weight: 2.5, tag: 'Линия 13–16, 25' },
+              { id: 't-5-5', code: '5.5', title: 'Пищеварительная система и обмен веществ (ферменты ЖКТ, витамины, терморегуляция)', weight: 2.5, tag: 'Линия 13–16, 25' },
+              { id: 't-5-6', code: '5.6', title: 'Нервная и эндокринная системы: рефлекторная дуга, отделы мозга, гормоны желёз', weight: 3.0, tag: 'Линия 13–16, 25' },
+              { id: 't-5-7', code: '5.7', title: 'Анализаторы (зрительный, слуховой, вестибулярный) и высшая нервная деятельность (ВНД)', weight: 2.0, tag: 'Линия 13–16' },
+            ]
+          },
+          {
+            id: 'sec-6',
+            code: 'Раздел 6',
+            title: 'Эволюция живой природы',
+            topics: [
+              { id: 't-6-1', code: '6.1', title: 'Развитие эволюционных идей (Ламарк, Дарвин, СТЭ). Вид и его критерии', weight: 2.0, tag: 'Линия 17–20' },
+              { id: 't-6-2', code: '6.2', title: 'Движущие силы эволюции. Закон Харди-Вайнберга (расчёт частот аллелей и генотипов)', weight: 3.0, tag: 'Линия 17–20, 27' },
+              { id: 't-6-3', code: '6.3', title: 'Пути и направления эволюции: ароморфоз, идиоадаптация, дегенерация. Доказательства эволюции', weight: 2.5, tag: 'Линия 17–20, 26' },
+              { id: 't-6-4', code: '6.4', title: 'Геохронологическая таблица и антропогенез (этапы эволюции человека)', weight: 2.0, tag: 'Линия 17–20, 26' },
+            ]
+          },
+          {
+            id: 'sec-7',
+            code: 'Раздел 7',
+            title: 'Экосистемы и присущие им закономерности',
+            topics: [
+              { id: 't-7-1', code: '7.1', title: 'Экологические факторы среды. Адаптации организмов и экологические ниши', weight: 2.0, tag: 'Линия 17–20, 26' },
+              { id: 't-7-2', code: '7.2', title: 'Экосистемы (биогеоценозы), пищевые цепи, экологические пирамиды и сукцессии', weight: 2.0, tag: 'Линия 17–20, 26' },
+              { id: 't-7-3', code: '7.3', title: 'Биосфера (учение В.И. Вернадского), круговорот веществ и глобальные экологические проблемы', weight: 1.5, tag: 'Линия 17–20' },
+            ]
+          }
         ]
       },
-      {
-        id: 'sec-2',
-        code: 'Раздел 2',
-        title: 'Клетка как биологическая система',
-        topics: [
-          { id: 't-2-1', code: '2.1', title: 'Химический состав клетки: вода, минеральные соли, углеводы и липиды', weight: 2.0, tag: 'Линия 5–8' },
-          { id: 't-2-2', code: '2.2', title: 'Белки: уровни организации, функции, денатурация. Ферменты и их свойства', weight: 2.5, tag: 'Линия 5–8, 24' },
-          { id: 't-2-3', code: '2.3', title: 'Нуклеиновые кислоты (ДНК, виды РНК), АТФ. Принцип комплементарности', weight: 2.5, tag: 'Линия 3, 27' },
-          { id: 't-2-4', code: '2.4', title: 'Строение клетки: мембрана, транспорт веществ, немембранные и мембранные органоиды', weight: 3.0, tag: 'Линия 5–8, 24' },
-          { id: 't-2-5', code: '2.5', title: 'Сравнение клеток прокариот и эукариот (растения, животные, грибы). Вирусы', weight: 2.5, tag: 'Линия 5–8' },
-          { id: 't-2-6', code: '2.6', title: 'Энергетический обмен (гликолиз, клеточное дыхание) и брожение', weight: 3.0, tag: 'Линия 5–8, 24' },
-          { id: 't-2-7', code: '2.7', title: 'Фотосинтез (световая и темновая фазы) и хемосинтез', weight: 3.0, tag: 'Линия 5–8, 24' },
-          { id: 't-2-8', code: '2.8', title: 'Биосинтез белка: транскрипция, трансляция, свойства генетического кода (задачи 27)', weight: 4.0, tag: 'Линия 3, 27' },
-          { id: 't-2-9', code: '2.9', title: 'Жизненный цикл клетки. Митоз и мейоз: фазы, набор хромосом и ДНК (nc)', weight: 3.5, tag: 'Линия 3, 27' },
-        ]
-      },
-      {
-        id: 'sec-3',
-        code: 'Раздел 3',
-        title: 'Организм как биологическая система',
-        topics: [
-          { id: 't-3-1', code: '3.1', title: 'Формы размножения организмов. Гаметогенез и оплодотворение', weight: 2.5, tag: 'Линия 5–8, 27' },
-          { id: 't-3-2', code: '3.2', title: 'Онтогенез: эмбриональное и постэмбриональное развитие. Зародышевые листки', weight: 2.5, tag: 'Линия 5–8, 24' },
-          { id: 't-3-3', code: '3.3', title: 'Законы Г. Менделя: моногибридное, дигибридное и анализирующее скрещивание', weight: 2.5, tag: 'Линия 4, 28' },
-          { id: 't-3-4', code: '3.4', title: 'Сцепленное наследование (закон Т. Моргана) и кроссинговер', weight: 3.5, tag: 'Линия 4, 28' },
-          { id: 't-3-5', code: '3.5', title: 'Генетика пола, наследование, сцепленное с полом. Родословные', weight: 3.5, tag: 'Линия 4, 28' },
-          { id: 't-3-6', code: '3.6', title: 'Изменчивость: модификационная (норма реакции), комбинативная и мутационная', weight: 2.5, tag: 'Линия 5–8' },
-          { id: 't-3-7', code: '3.7', title: 'Селекция растений, животных и микроорганизмов. Биотехнология и генная инженерия', weight: 2.0, tag: 'Линия 5–8' },
-        ]
-      },
-      {
-        id: 'sec-4',
-        code: 'Раздел 4',
-        title: 'Система и многообразие органического мира',
-        topics: [
-          { id: 't-4-1', code: '4.1', title: 'Систематика. Бактерии и Грибы (особенности строения, питания, лишайники)', weight: 2.0, tag: 'Линия 9–12' },
-          { id: 't-4-2', code: '4.2', title: 'Ткани и вегетативные органы растений (корень, побег, лист, видоизменения)', weight: 2.5, tag: 'Линия 9–12, 25' },
-          { id: 't-4-3', code: '4.3', title: 'Генеративные органы покрытосеменных (цветок, плод, семя). Двойное оплодотворение', weight: 2.0, tag: 'Линия 9–12' },
-          { id: 't-4-4', code: '4.4', title: 'Жизненные циклы растений: водоросли, мхи, папоротники, голосеменные, покрытосеменные', weight: 3.5, tag: 'Линия 9–12, 27' },
-          { id: 't-4-5', code: '4.5', title: 'Беспозвоночные: Простейшие, Кишечнополостные, Плоские, Круглые и Кольчатые черви', weight: 2.5, tag: 'Линия 9–12, 25' },
-          { id: 't-4-6', code: '4.6', title: 'Моллюски и Членистоногие (Ракообразные, Паукообразные, Насекомые)', weight: 2.5, tag: 'Линия 9–12, 25' },
-          { id: 't-4-7', code: '4.7', title: 'Хордовые: Рыбы, Земноводные, Пресмыкающиеся, Птицы и Млекопитающие', weight: 3.0, tag: 'Линия 9–12, 25' },
-        ]
-      },
-      {
-        id: 'sec-5',
-        code: 'Раздел 5',
-        title: 'Организм человека и его здоровье',
-        topics: [
-          { id: 't-5-1', code: '5.1', title: 'Ткани человека (эпителиальная, соединительная, мышечная, нервная). Опорно-двигательная система', weight: 2.5, tag: 'Линия 13–16' },
-          { id: 't-5-2', code: '5.2', title: 'Внутренняя среда организма: кровь, лимфа, тканевая жидкость. Иммунитет и группы крови', weight: 2.5, tag: 'Линия 13–16, 25' },
-          { id: 't-5-3', code: '5.3', title: 'Сердечно-сосудистая система: строение сердца, круги кровообращения, регуляция', weight: 2.5, tag: 'Линия 13–16, 25' },
-          { id: 't-5-4', code: '5.4', title: 'Дыхательная и выделительная системы (механизм вдоха, образование мочи в нефроне)', weight: 2.5, tag: 'Линия 13–16, 25' },
-          { id: 't-5-5', code: '5.5', title: 'Пищеварительная система и обмен веществ (ферменты ЖКТ, витамины, терморегуляция)', weight: 2.5, tag: 'Линия 13–16, 25' },
-          { id: 't-5-6', code: '5.6', title: 'Нервная и эндокринная системы: рефлекторная дуга, отделы мозга, гормоны желёз', weight: 3.0, tag: 'Линия 13–16, 25' },
-          { id: 't-5-7', code: '5.7', title: 'Анализаторы (зрительный, слуховой, вестибулярный) и высшая нервная деятельность (ВНД)', weight: 2.0, tag: 'Линия 13–16' },
-        ]
-      },
-      {
-        id: 'sec-6',
-        code: 'Раздел 6',
-        title: 'Эволюция живой природы',
-        topics: [
-          { id: 't-6-1', code: '6.1', title: 'Развитие эволюционных идей (Ламарк, Дарвин, СТЭ). Вид и его критерии', weight: 2.0, tag: 'Линия 17–20' },
-          { id: 't-6-2', code: '6.2', title: 'Движущие силы эволюции. Закон Харди-Вайнберга (расчёт частот аллелей и генотипов)', weight: 3.0, tag: 'Линия 17–20, 27' },
-          { id: 't-6-3', code: '6.3', title: 'Пути и направления эволюции: ароморфоз, идиоадаптация, дегенерация. Доказательства эволюции', weight: 2.5, tag: 'Линия 17–20, 26' },
-          { id: 't-6-4', code: '6.4', title: 'Геохронологическая таблица и антропогенез (этапы эволюции человека)', weight: 2.0, tag: 'Линия 17–20, 26' },
-        ]
-      },
-      {
-        id: 'sec-7',
-        code: 'Раздел 7',
-        title: 'Экосистемы и присущие им закономерности',
-        topics: [
-          { id: 't-7-1', code: '7.1', title: 'Экологические факторы среды. Адаптации организмов и экологические ниши', weight: 2.0, tag: 'Линия 17–20, 26' },
-          { id: 't-7-2', code: '7.2', title: 'Экосистемы (биогеоценозы), пищевые цепи, экологические пирамиды и сукцессии', weight: 2.0, tag: 'Линия 17–20, 26' },
-          { id: 't-7-3', code: '7.3', title: 'Биосфера (учение В.И. Вернадского), круговорот веществ и глобальные экологические проблемы', weight: 1.5, tag: 'Линия 17–20' },
+
+      chemistry: {
+        id: 'chemistry',
+        badge: 'ХИМ',
+        name: 'Химия',
+        fullTitle: 'ЕГЭ Химия',
+        maxPrimary: 56,
+        searchPlaceholder: 'Поиск по темам (например: ОВР, Алканы, Гидролиз, Задача 34...)',
+        sourcePlaceholder: 'Например: Добротин Вар. 5 / СтатГрад',
+        notesPlaceholder: 'Ошибся в 29 задании на ОВР с перманганатом и в 34 задаче на электролиз...',
+        accent: {
+          hex: '#4F46E5',
+          badgeBg: 'bg-indigo-600',
+          btnBg: 'bg-indigo-600 hover:bg-indigo-700',
+          barBg: 'bg-indigo-600',
+          barBgDual: 'bg-indigo-600 dark:bg-indigo-500',
+          text: 'text-indigo-600 dark:text-indigo-400',
+          pillBg: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-400 border-indigo-200/70 dark:border-indigo-800/50',
+          softPill: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-400',
+          heatmapCell: 'bg-indigo-500 dark:bg-indigo-500 border-indigo-600/30',
+          checkinDone: 'w-full py-1.5 px-3 rounded-lg text-xs font-medium transition-colors bg-slate-100 dark:bg-slate-800 text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/60',
+          borderHover: 'hover:border-indigo-500',
+          focusBorder: 'focus:border-indigo-600 dark:focus:border-indigo-500',
+          checkboxDone: 'bg-indigo-600 border-indigo-600 text-white'
+        },
+        // Официальная шкала перевода первичных баллов ЕГЭ по химии (0–56) во вторичные (0–100, порог 36 б.)
+        scale: [
+          0, 4, 7, 10, 14, 17, 20, 23, 27, 30, 33, 36, 38, 39, 40, 42, 43, 44, 46,
+          47, 48, 49, 51, 52, 53, 55, 56, 57, 58, 60, 61, 62, 64, 65, 66, 68, 69,
+          70, 71, 73, 74, 75, 77, 78, 79, 80, 82, 84, 86, 88, 90, 91, 93, 95, 97, 99, 100
+        ],
+        // 5 разделов, 33 ключевые темы, сумма весов строго 100.0
+        codifier: [
+          {
+            id: 'c-sec-1',
+            code: 'Раздел 1',
+            title: 'Теоретические основы химии (Общая химия)',
+            topics: [
+              { id: 'ct-1-1', code: '1.1', title: 'Строение атома и электронные конфигурации атомов и ионов (основное и возбуждённое состояние)', weight: 2.5, tag: 'Линия 1' },
+              { id: 'ct-1-2', code: '1.2', title: 'Периодический закон и ПСХЭ: электроотрицательность, радиус атома, степени окисления и валентность', weight: 3.0, tag: 'Линия 2–3' },
+              { id: 'ct-1-3', code: '1.3', title: 'Химическая связь (ковалентная, ионная, металлическая, водородная) и кристаллические решётки', weight: 2.5, tag: 'Линия 4' },
+              { id: 'ct-1-4', code: '1.4', title: 'Классификация и номенклатура неорганических веществ (оксиды, основания, кислоты, соли)', weight: 2.5, tag: 'Линия 5' },
+              { id: 'ct-1-5', code: '1.5', title: 'Классификация химических реакций, тепловой эффект и скорость химической реакции', weight: 2.5, tag: 'Линия 17–18' },
+              { id: 'ct-1-6', code: '1.6', title: 'Обратимые реакции, химическое равновесие, принцип Ле Шателье и расчёт концентраций', weight: 3.0, tag: 'Линия 22–23' },
+              { id: 'ct-1-7', code: '1.7', title: 'Электролитическая диссоциация, сильные и слабые электролиты, реакции ионного обмена (РИО)', weight: 3.5, tag: 'Линия 30' },
+              { id: 'ct-1-8', code: '1.8', title: 'Гидролиз солей и водородный показатель среды растворов (шкала pH)', weight: 2.5, tag: 'Линия 21' },
+              { id: 'ct-1-9', code: '1.9', title: 'Окислительно-восстановительные реакции (ОВР): метод электронного баланса, типичные окислители и восстановители', weight: 4.0, tag: 'Линия 19, 29' },
+              { id: 'ct-1-10', code: '1.10', title: 'Электролиз расплавов и водных растворов солей, щелочей и кислот', weight: 2.5, tag: 'Линия 20' },
+            ]
+          },
+          {
+            id: 'c-sec-2',
+            code: 'Раздел 2',
+            title: 'Неорганическая химия',
+            topics: [
+              { id: 'ct-2-1', code: '2.1', title: 'Простые вещества: металлы и неметаллы (химические свойства, активность, ряд напряжений)', weight: 3.0, tag: 'Линия 6–9' },
+              { id: 'ct-2-2', code: '2.2', title: 'Оксиды (основные, кислотные, амфотерные, несолеобразующие) и гидроксиды', weight: 3.0, tag: 'Линия 6–9' },
+              { id: 'ct-2-3', code: '2.3', title: 'Кислоты и соли (средние, кислые, основные, комплексные), генетическая связь классов', weight: 3.0, tag: 'Линия 6–9' },
+              { id: 'ct-2-4', code: '2.4', title: 'Химия неметаллов: галогены, халькогены (O, S), пниктогены (N, P), углерод и кремний', weight: 3.5, tag: 'Линия 6–9, 31' },
+              { id: 'ct-2-5', code: '2.5', title: 'Химия переходных элементов и амфотерных металлов: Fe, Cr, Mn, Cu, Zn, Al', weight: 3.5, tag: 'Линия 6–9, 29, 31' },
+              { id: 'ct-2-6', code: '2.6', title: 'Взаимосвязь неорганических веществ: цепочки превращений и мысленный эксперимент (задание 31)', weight: 4.0, tag: 'Линия 31' },
+            ]
+          },
+          {
+            id: 'c-sec-3',
+            code: 'Раздел 3',
+            title: 'Органическая химия',
+            topics: [
+              { id: 'ct-3-1', code: '3.1', title: 'Теория строения Бутлерова, изомерия, гомология, типы гибридизации (sp³, sp², sp) и σ/π-связи', weight: 2.5, tag: 'Линия 10–11' },
+              { id: 'ct-3-2', code: '3.2', title: 'Алканы и циклоалканы: строение, способы получения, радикальное замещение, крекинг', weight: 2.5, tag: 'Линия 12, 14' },
+              { id: 'ct-3-3', code: '3.3', title: 'Алкены, алкадиены и алкины: правила Марковникова и Зайцева, полимеризация, окисление', weight: 3.0, tag: 'Линия 12, 14' },
+              { id: 'ct-3-4', code: '3.4', title: 'Арены: бензол, гомологи бензола (толуол), стирол; ориентация заместителей в бензольном кольце', weight: 3.0, tag: 'Линия 12, 14' },
+              { id: 'ct-3-5', code: '3.5', title: 'Одноатомные и многоатомные спирты (этиленгликоль, глицерин), фенолы', weight: 3.0, tag: 'Линия 13, 15' },
+              { id: 'ct-3-6', code: '3.6', title: 'Альдегиды и кетоны: реакции нуклеофильного присоединения, окисление и восстановление', weight: 2.5, tag: 'Линия 13, 15' },
+              { id: 'ct-3-7', code: '3.7', title: 'Карбоновые кислоты, сложные эфиры и жиры (омыление, гидрирование)', weight: 3.0, tag: 'Линия 13, 15' },
+              { id: 'ct-3-8', code: '3.8', title: 'Углеводы: моносахариды (глюкоза, фруктоза, рибоза), дисахариды (сахароза) и полисахариды', weight: 2.5, tag: 'Линия 13, 15' },
+              { id: 'ct-3-9', code: '3.9', title: 'Амины, аминокислоты (амфотерность, пептидная связь) и белки', weight: 2.5, tag: 'Линия 13, 15' },
+              { id: 'ct-3-10', code: '3.10', title: 'Взаимосвязь органических соединений: цепочки превращений (задание 32)', weight: 4.5, tag: 'Линия 32' },
+            ]
+          },
+          {
+            id: 'c-sec-4',
+            code: 'Раздел 4',
+            title: 'Методы познания в химии. Химия и жизнь',
+            topics: [
+              { id: 'ct-4-1', code: '4.1', title: 'Правила работы в лаборатории, посуда, способы разделения смесей и очистки веществ', weight: 2.0, tag: 'Линия 25' },
+              { id: 'ct-4-2', code: '4.2', title: 'Качественные реакции на неорганические катионы/анионы и классы органических веществ', weight: 3.0, tag: 'Линия 24' },
+              { id: 'ct-4-3', code: '4.3', title: 'Высокомолекулярные соединения (полимеры, волокна, каучуки) и химическое производство', weight: 2.0, tag: 'Линия 25' },
+            ]
+          },
+          {
+            id: 'c-sec-5',
+            code: 'Раздел 5',
+            title: 'Расчётные задачи ЕГЭ',
+            topics: [
+              { id: 'ct-5-1', code: '5.1', title: 'Расчёты массовой доли вещества в растворе (смешивание, упаривание) и теплового эффекта реакции', weight: 2.5, tag: 'Линия 26–27' },
+              { id: 'ct-5-2', code: '5.2', title: 'Расчёты по уравнениям реакций: выход продукта, массовая доля примесей, избыток и недостаток', weight: 3.0, tag: 'Линия 28' },
+              { id: 'ct-5-3', code: '5.3', title: 'Установление молекулярной и структурной формулы органического вещества (задача 33)', weight: 4.0, tag: 'Линия 33' },
+              { id: 'ct-5-4', code: '5.4', title: 'Комбинированные расчётные задачи повышенной сложности: атомистика, электролиз, пластинка (задача 34)', weight: 5.0, tag: 'Линия 34' },
+            ]
+          }
         ]
       }
-    ];
+    };
 
-    /**
-     * Шкала перевода первичных баллов ЕГЭ по биологии (макс. 57) во вторичные (100-балльная шкала)
-     */
-    const PRIMARY_TO_SECONDARY_SCALE = [
-      0, 3, 5, 8, 10, 13, 15, 18, 20, 23, 25, 28, 30, 33, 35, 36, 38, 39, 41, 42,
-      44, 45, 47, 48, 50, 51, 53, 54, 56, 57, 59, 60, 62, 63, 65, 66, 68, 69, 71,
-      72, 74, 75, 77, 78, 80, 81, 83, 84, 86, 87, 89, 90, 92, 94, 96, 98, 99, 100
-    ];
-
-    function primaryToSecondary(primary) {
-      const p = Math.max(0, Math.min(57, Math.round(Number(primary) || 0)));
-      return PRIMARY_TO_SECONDARY_SCALE[p];
+    // Вспомогательные функции перевода первичных и вторичных баллов для указанного предмета
+    function primaryToSecondary(primary, subjectId = state.activeSubject) {
+      const cfg = SUBJECTS_CONFIG[subjectId];
+      const p = Math.max(0, Math.min(cfg.maxPrimary, Math.round(Number(primary) || 0)));
+      return cfg.scale[p];
     }
 
-    function secondaryToPrimaryApprox(secondary) {
+    function secondaryToPrimaryApprox(secondary, subjectId = state.activeSubject) {
+      const cfg = SUBJECTS_CONFIG[subjectId];
       const s = Math.max(0, Math.min(100, Math.round(Number(secondary) || 0)));
       let bestP = 0;
       let minDiff = 101;
-      for (let p = 0; p < PRIMARY_TO_SECONDARY_SCALE.length; p++) {
-        const diff = Math.abs(PRIMARY_TO_SECONDARY_SCALE[p] - s);
+      for (let p = 0; p < cfg.scale.length; p++) {
+        const diff = Math.abs(cfg.scale[p] - s);
         if (diff < minDiff) {
           minDiff = diff;
           bestP = p;
@@ -607,23 +756,45 @@
       return bestP;
     }
 
-    // Ключ хранения в localStorage
-    const STORAGE_KEY = 'bio_ege_tracker_state_v1';
+    // Ключи хранения в localStorage (новый единый v2 и старый v1 для миграции)
+    const STORAGE_KEY = 'ege_tracker_bio_chem_v2';
+    const LEGACY_BIO_KEY = 'bio_ege_tracker_state_v1';
 
-    // Состояние приложения по умолчанию
+    function createDefaultSubjectState() {
+      return {
+        topicStatuses: {},      // { [topicId]: 0 | 1 | 2 }
+        targetScore: 85,
+        mocks: [],              // [{ id, date, source, primary, secondary, notes }]
+        collapsedSections: {}
+      };
+    }
+
     const defaultState = {
-      topicStatuses: {}, // { [topicId]: 0 | 1 | 2 } -> 0: не изучено, 1: повторить (50%), 2: изучено (100%)
-      targetScore: 85,
-      mocks: [], // [{ id, date, source, primary, secondary, notes }]
-      activeDates: [], // ['YYYY-MM-DD', ...]
+      activeSubject: 'biology',
+      subjects: {
+        biology: createDefaultSubjectState(),
+        chemistry: createDefaultSubjectState()
+      },
+      activeDates: [], // Общая ежедневная серия занятий ['YYYY-MM-DD', ...]
       bestStreak: 0,
-      theme: 'light',
-      collapsedSections: {}
+      theme: 'light'
     };
 
     let state = loadState();
     let currentFilter = 'all';
     let resetConfirmTimeout = null;
+
+    // Доступ к состоянию и конфигурации активного предмета
+    function getActiveConfig() {
+      return SUBJECTS_CONFIG[state.activeSubject] || SUBJECTS_CONFIG.biology;
+    }
+
+    function getActiveSubjectState() {
+      if (!state.subjects[state.activeSubject]) {
+        state.subjects[state.activeSubject] = createDefaultSubjectState();
+      }
+      return state.subjects[state.activeSubject];
+    }
 
     // Утилита получения локальной даты в формате YYYY-MM-DD
     function getTodayStr() {
@@ -639,16 +810,47 @@
       return new Date(d - offset).toISOString().split('T')[0];
     }
 
-    // Загрузка состояния из localStorage
+    // Загрузка состояния с автоматической миграцией из bio_ege_tracker_state_v1
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultState);
-        const parsed = JSON.parse(raw);
-        return {
-          ...structuredClone(defaultState),
-          ...parsed
-        };
+        const rawV2 = localStorage.getItem(STORAGE_KEY);
+        if (rawV2) {
+          const parsed = JSON.parse(rawV2);
+          return {
+            ...structuredClone(defaultState),
+            ...parsed,
+            subjects: {
+              biology: {
+                ...createDefaultSubjectState(),
+                ...(parsed.subjects && parsed.subjects.biology ? parsed.subjects.biology : {})
+              },
+              chemistry: {
+                ...createDefaultSubjectState(),
+                ...(parsed.subjects && parsed.subjects.chemistry ? parsed.subjects.chemistry : {})
+              }
+            }
+          };
+        }
+
+        // Проверка старого ключа только для биологии
+        const rawV1 = localStorage.getItem(LEGACY_BIO_KEY);
+        if (rawV1) {
+          const legacy = JSON.parse(rawV1);
+          const migrated = structuredClone(defaultState);
+          migrated.subjects.biology = {
+            topicStatuses: legacy.topicStatuses || {},
+            targetScore: typeof legacy.targetScore === 'number' ? legacy.targetScore : 85,
+            mocks: Array.isArray(legacy.mocks) ? legacy.mocks : [],
+            collapsedSections: legacy.collapsedSections || {}
+          };
+          migrated.activeDates = Array.isArray(legacy.activeDates) ? legacy.activeDates : [];
+          migrated.bestStreak = typeof legacy.bestStreak === 'number' ? legacy.bestStreak : 0;
+          migrated.theme = legacy.theme === 'dark' ? 'dark' : 'light';
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+          return migrated;
+        }
+
+        return structuredClone(defaultState);
       } catch (e) {
         console.error('Ошибка чтения localStorage:', e);
         return structuredClone(defaultState);
@@ -668,13 +870,17 @@
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
+      const isChem = state.activeSubject === 'chemistry';
+      const dotColor = type === 'error'
+        ? 'bg-rose-500'
+        : (isChem ? 'bg-indigo-500' : 'bg-emerald-500');
       const borderClass = type === 'error'
         ? 'border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300'
         : 'border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100';
 
       toast.className = `pointer-events-auto bg-white dark:bg-slate-900 border ${borderClass} px-3.5 py-2.5 rounded-lg shadow-md text-xs font-medium flex items-center gap-2 transition-all duration-200 translate-y-2 opacity-0`;
       toast.innerHTML = `
-        <span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-rose-500' : 'bg-emerald-500'}"></span>
+        <span class="w-2 h-2 rounded-full ${dotColor}"></span>
         <span>${message}</span>
       `;
       container.appendChild(toast);
@@ -701,19 +907,93 @@
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
       applyTheme();
       saveState();
-      renderMockChart(); // перерисовать график под цвета темы
+      renderMockChart();
+    }
+
+    // Переключение активного предмета (Биология / Химия)
+    function switchSubject(subjectId) {
+      if (!SUBJECTS_CONFIG[subjectId] || state.activeSubject === subjectId) return;
+      state.activeSubject = subjectId;
+      saveState();
+
+      // Сброс поиска при переключении предмета для удобства
+      const searchEl = document.getElementById('topic-search');
+      if (searchEl) searchEl.value = '';
+
+      applySubjectThemeAndLabels();
+      updateAllUI();
+    }
+
+    // Обновление заголовков, плейсхолдеров и акцентных цветов под активный предмет
+    function applySubjectThemeAndLabels() {
+      const cfg = getActiveConfig();
+      const acc = cfg.accent;
+      const isBio = cfg.id === 'biology';
+
+      // Бейдж и заголовки в шапке
+      const badge = document.getElementById('header-subject-badge');
+      badge.textContent = cfg.badge;
+      badge.className = `w-8 h-8 rounded-lg ${acc.badgeBg} text-white flex items-center justify-center font-mono font-bold text-xs tracking-tighter transition-colors`;
+
+      const titleHtml = `${cfg.fullTitle} <span class="text-slate-400 dark:text-slate-500 font-normal">2026</span>`;
+      document.getElementById('header-subject-title').innerHTML = titleHtml;
+      document.getElementById('mobile-subject-title').innerHTML = titleHtml;
+
+      // Кнопки переключателя предметов в шапке
+      const btnBio = document.getElementById('subj-btn-biology');
+      const btnChem = document.getElementById('subj-btn-chemistry');
+      if (isBio) {
+        btnBio.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 shadow-xs';
+        btnChem.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+      } else {
+        btnBio.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+        btnChem.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-400 shadow-xs';
+      }
+
+      // Иконки повторения
+      document.getElementById('random-btn-icon').className = `w-3.5 h-3.5 ${acc.text} transition-colors`;
+      document.getElementById('mobile-random-icon').className = `w-3.5 h-3.5 ${acc.text}`;
+
+      // Акценты дашборда
+      document.getElementById('predicted-badge').className = `text-xs font-mono px-2 py-0.5 rounded border transition-colors ${acc.pillBg}`;
+      document.getElementById('predicted-bar').className = `h-full ${acc.barBg} rounded-full transition-all duration-300`;
+      document.getElementById('edit-target-btn').className = `text-xs ${acc.text} hover:underline font-medium transition-colors`;
+      document.getElementById('legend-mastered-dot').className = `w-2.5 h-2.5 rounded-full ${acc.barBg} inline-block`;
+
+      // Поисковая строка
+      const searchInput = document.getElementById('topic-search');
+      searchInput.placeholder = cfg.searchPlaceholder;
+      searchInput.className = `w-full pl-9 pr-3 py-1.5 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none ${acc.focusBorder} transition-colors`;
+
+      // Форма пробников и шкала первичных баллов
+      document.getElementById('mock-form-title').textContent = `Добавить результат (${cfg.name})`;
+      document.getElementById('mock-source').placeholder = cfg.sourcePlaceholder;
+      document.getElementById('mock-notes').placeholder = cfg.notesPlaceholder;
+      document.getElementById('mock-primary-option').textContent = `Первичный (0–${cfg.maxPrimary})`;
+      document.getElementById('mock-converted-preview').className = `font-mono font-semibold ${acc.text}`;
+      document.getElementById('mock-submit-btn').className = `w-full py-2 px-4 rounded-lg text-sm font-medium ${acc.btnBg} text-white transition-colors`;
+      document.getElementById('chart-legend-line').className = `w-3 h-0.5 ${acc.barBg} inline-block`;
+
+      // Акценты модальных окон
+      document.getElementById('random-modal-label').className = `text-xs font-medium uppercase tracking-wider ${acc.text}`;
+      document.getElementById('random-topic-master-btn').className = `flex-1 py-2 px-3 rounded-lg text-xs font-medium ${acc.btnBg} text-white transition-colors`;
+      document.getElementById('target-modal-title').textContent = `Целевой балл ЕГЭ (${cfg.name})`;
+      document.getElementById('target-save-btn').className = `px-4 py-2 rounded-lg text-xs font-medium ${acc.btnBg} text-white`;
+      document.getElementById('target-input').className = `w-full px-3 py-2 text-lg font-mono bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none ${acc.focusBorder} mb-4`;
+
+      updateMockScorePreview();
     }
 
     // Переключение статуса темы (0 -> 1 -> 2 -> 0) или прямая установка
     function setTopicStatus(topicId, newStatus) {
-      const prev = state.topicStatuses[topicId] || 0;
+      const subjState = getActiveSubjectState();
+      const prev = subjState.topicStatuses[topicId] || 0;
       const status = typeof newStatus === 'number' ? newStatus : (prev + 1) % 3;
 
       if (status === 0) {
-        delete state.topicStatuses[topicId];
+        delete subjState.topicStatuses[topicId];
       } else {
-        state.topicStatuses[topicId] = status;
-        // Автоматически засчитываем активность за сегодня при изучении/повторении темы
+        subjState.topicStatuses[topicId] = status;
         markTodayActive(false);
       }
 
@@ -721,14 +1001,16 @@
       updateAllUI();
     }
 
-    // Расчёт текущего прогнозируемого балла и статистики
+    // Расчёт текущего прогнозируемого балла и статистики активного предмета
     function calculateMetrics() {
+      const cfg = getActiveConfig();
+      const subjState = getActiveSubjectState();
       let totalScore = 0;
       let totalTopics = 0;
       let masteredCount = 0;
       let reviewCount = 0;
 
-      const sectionStats = CODIFIER_DATA.map(sec => {
+      const sectionStats = cfg.codifier.map(sec => {
         let secScore = 0;
         let secMax = 0;
         let secMastered = 0;
@@ -736,7 +1018,7 @@
         sec.topics.forEach(t => {
           totalTopics++;
           secMax += t.weight;
-          const st = state.topicStatuses[t.id] || 0;
+          const st = subjState.topicStatuses[t.id] || 0;
           if (st === 2) {
             totalScore += t.weight;
             secScore += t.weight;
@@ -770,7 +1052,7 @@
       };
     }
 
-    // Расчёт серии дней (Streak)
+    // Расчёт общей серии дней (Streak)
     function calculateStreak() {
       const activeSet = new Set(state.activeDates);
       const today = getTodayStr();
@@ -816,6 +1098,9 @@
 
     // Обновление верхнего дашборда
     function updateDashboard() {
+      const cfg = getActiveConfig();
+      const acc = cfg.accent;
+      const subjState = getActiveSubjectState();
       const metrics = calculateMetrics();
       const streak = calculateStreak();
 
@@ -827,12 +1112,12 @@
       document.getElementById('completion-percent').textContent = `${Math.round(metrics.predictedScore)}%`;
 
       // Цель
-      document.getElementById('target-score-display').textContent = state.targetScore;
-      const diff = Number((metrics.predictedScore - state.targetScore).toFixed(1));
+      document.getElementById('target-score-display').textContent = subjState.targetScore;
+      const diff = Number((metrics.predictedScore - subjState.targetScore).toFixed(1));
       const badge = document.getElementById('target-status-badge');
       if (diff >= 0) {
         badge.textContent = `+${diff.toFixed(1)} б. (Цель достигнута)`;
-        badge.className = 'text-xs font-mono font-medium px-2 py-1 rounded bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400';
+        badge.className = `text-xs font-mono font-medium px-2 py-1 rounded ${acc.softPill}`;
       } else {
         badge.textContent = `Осталось ${Math.abs(diff).toFixed(1)} б.`;
         badge.className = 'text-xs font-mono font-medium px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
@@ -840,9 +1125,9 @@
 
       // Последний пробник
       const latestMockEl = document.getElementById('latest-mock-summary');
-      if (state.mocks.length > 0) {
-        const sorted = [...state.mocks].sort((a, b) => b.date.localeCompare(a.date));
-        latestMockEl.textContent = `${sorted[0].secondary} б. (${sorted[0].primary}/57)`;
+      if (subjState.mocks.length > 0) {
+        const sorted = [...subjState.mocks].sort((a, b) => b.date.localeCompare(a.date));
+        latestMockEl.textContent = `${sorted[0].secondary} б. (${sorted[0].primary}/${cfg.maxPrimary})`;
       } else {
         latestMockEl.textContent = 'Нет данных';
       }
@@ -858,12 +1143,12 @@
         flameIcon.classList.remove('text-slate-400');
         flameIcon.classList.add('text-amber-500');
         checkinBtn.textContent = 'Сегодня отмечено ✓';
-        checkinBtn.className = 'w-full py-1.5 px-3 rounded-lg text-xs font-medium transition-colors bg-slate-100 dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60';
+        checkinBtn.className = acc.checkinDone;
       } else {
         flameIcon.classList.add('text-slate-400');
         flameIcon.classList.remove('text-amber-500');
         checkinBtn.textContent = 'Отметить занятие сегодня';
-        checkinBtn.className = 'w-full py-1.5 px-3 rounded-lg text-xs font-medium transition-colors bg-emerald-600 hover:bg-emerald-700 text-white';
+        checkinBtn.className = `w-full py-1.5 px-3 rounded-lg text-xs font-medium transition-colors ${acc.btnBg} text-white`;
       }
 
       // Тепловая карта за 28 дней
@@ -877,6 +1162,7 @@
     // Отрисовка тепловой карты активности (28 дней)
     function renderHeatmap() {
       const grid = document.getElementById('heatmap-grid');
+      const acc = getActiveConfig().accent;
       const activeSet = new Set(state.activeDates);
       let activeCount = 0;
       let html = '';
@@ -888,7 +1174,7 @@
 
         const formattedDate = dateStr.split('-').reverse().join('.');
         const cellClass = isActive
-          ? 'bg-emerald-500 dark:bg-emerald-500 border-emerald-600/30'
+          ? acc.heatmapCell
           : 'bg-slate-100 dark:bg-slate-800/90 border-slate-200/70 dark:border-slate-700/60';
 
         html += `<div title="${formattedDate}: ${isActive ? 'Занятие выполнено' : 'Нет активности'}"
@@ -899,8 +1185,9 @@
       document.getElementById('active-days-28').textContent = `${activeCount} / 28 дн.`;
     }
 
-    // Отрисовка статистики по 7 разделам в сайдбаре
+    // Отрисовка статистики по разделам в сайдбаре
     function renderSectionSidebar(sectionStats) {
+      const acc = getActiveConfig().accent;
       const container = document.getElementById('section-stats-list');
       container.innerHTML = sectionStats.map(sec => `
         <div>
@@ -913,7 +1200,7 @@
             </span>
           </div>
           <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-            <div class="h-full bg-emerald-600 dark:bg-emerald-500 rounded-full transition-all duration-300" style="width: ${sec.percent}%"></div>
+            <div class="h-full ${acc.barBgDual} rounded-full transition-all duration-300" style="width: ${sec.percent}%"></div>
           </div>
         </div>
       `).join('');
@@ -921,12 +1208,15 @@
 
     // Отрисовка блока "Точки быстрого роста" (неизученные темы с макс. весом)
     function renderHighYieldTopics() {
+      const cfg = getActiveConfig();
+      const acc = cfg.accent;
+      const subjState = getActiveSubjectState();
       const container = document.getElementById('high-yield-topics');
       const unstarted = [];
 
-      CODIFIER_DATA.forEach(sec => {
+      cfg.codifier.forEach(sec => {
         sec.topics.forEach(t => {
-          const st = state.topicStatuses[t.id] || 0;
+          const st = subjState.topicStatuses[t.id] || 0;
           if (st === 0) {
             unstarted.push({ ...t, secCode: sec.code });
           }
@@ -938,8 +1228,8 @@
 
       if (top.length === 0) {
         container.innerHTML = `
-          <div class="text-xs text-emerald-700 dark:text-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/40 p-3 rounded-lg border border-emerald-200/60 dark:border-emerald-800/40">
-            Все темы кодификатора уже начаты или изучены!
+          <div class="text-xs ${acc.pillBg} p-3 rounded-lg border">
+            Все темы кодификатора по предмету «${cfg.name}» уже начаты или изучены!
           </div>`;
         return;
       }
@@ -951,7 +1241,7 @@
             <div class="text-xs font-medium text-slate-800 dark:text-slate-200 leading-snug line-clamp-2">${t.title}</div>
           </div>
           <button onclick="setTopicStatus('${t.id}', 2)" title="Отметить как изученную (+${t.weight} б.)"
-            class="shrink-0 px-2 py-1 rounded text-[11px] font-mono font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-emerald-700 dark:text-emerald-400 transition-colors">
+            class="shrink-0 px-2 py-1 rounded text-[11px] font-mono font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 ${acc.borderHover} ${acc.text} transition-colors">
             +${t.weight} б.
           </button>
         </div>
@@ -973,21 +1263,25 @@
 
     // Сворачивание/разворачивание раздела
     function toggleSectionCollapse(secId) {
-      state.collapsedSections[secId] = !state.collapsedSections[secId];
+      const subjState = getActiveSubjectState();
+      subjState.collapsedSections[secId] = !subjState.collapsedSections[secId];
       saveState();
       renderTopics();
     }
 
     // Отрисовка основного списка разделов и тем
     function renderTopics() {
+      const cfg = getActiveConfig();
+      const acc = cfg.accent;
+      const subjState = getActiveSubjectState();
       const container = document.getElementById('sections-container');
       const searchQuery = document.getElementById('topic-search').value.trim().toLowerCase();
       let html = '';
       let totalMatched = 0;
 
-      CODIFIER_DATA.forEach(sec => {
+      cfg.codifier.forEach(sec => {
         const filteredTopics = sec.topics.filter(t => {
-          const st = state.topicStatuses[t.id] || 0;
+          const st = subjState.topicStatuses[t.id] || 0;
           const matchesFilter =
             currentFilter === 'all' ||
             (currentFilter === 'unstarted' && st === 0) ||
@@ -1005,12 +1299,12 @@
         if (filteredTopics.length === 0) return;
         totalMatched += filteredTopics.length;
 
-        const isCollapsed = !!state.collapsedSections[sec.id] && !searchQuery;
-        const secEarned = sec.topics.reduce((acc, t) => {
-          const st = state.topicStatuses[t.id] || 0;
-          return acc + (st === 2 ? t.weight : st === 1 ? t.weight * 0.5 : 0);
+        const isCollapsed = !!subjState.collapsedSections[sec.id] && !searchQuery;
+        const secEarned = sec.topics.reduce((accSum, t) => {
+          const st = subjState.topicStatuses[t.id] || 0;
+          return accSum + (st === 2 ? t.weight : st === 1 ? t.weight * 0.5 : 0);
         }, 0);
-        const secMax = sec.topics.reduce((acc, t) => acc + t.weight, 0);
+        const secMax = sec.topics.reduce((accSum, t) => accSum + t.weight, 0);
 
         html += `
           <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
@@ -1022,7 +1316,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
                 <div class="min-w-0">
-                  <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold block">${sec.code}</span>
+                  <span class="text-[11px] font-mono uppercase tracking-wider ${acc.text} font-semibold block">${sec.code}</span>
                   <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">${sec.title}</h3>
                 </div>
               </div>
@@ -1036,7 +1330,7 @@
             <!-- Список тем раздела -->
             <div class="${isCollapsed ? 'hidden' : 'divide-y divide-slate-100 dark:divide-slate-800/80'}">
               ${filteredTopics.map(t => {
-                const st = state.topicStatuses[t.id] || 0;
+                const st = subjState.topicStatuses[t.id] || 0;
                 const earned = st === 2 ? t.weight : st === 1 ? t.weight * 0.5 : 0;
 
                 return `
@@ -1046,10 +1340,10 @@
                       <button onclick="setTopicStatus('${t.id}')" title="Кликните для смены статуса освоения"
                         class="mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-all ${
                           st === 2
-                            ? 'bg-emerald-600 border-emerald-600 text-white'
+                            ? acc.checkboxDone
                             : st === 1
                             ? 'bg-amber-500/15 border-amber-500 text-amber-600 dark:text-amber-400'
-                            : 'border-slate-300 dark:border-slate-600 hover:border-emerald-500 bg-white dark:bg-slate-900'
+                            : `border-slate-300 dark:border-slate-600 ${acc.borderHover} bg-white dark:bg-slate-900`
                         }">
                         ${
                           st === 2
@@ -1085,13 +1379,13 @@
                           Повт.
                         </button>
                         <button onclick="setTopicStatus('${t.id}', 2)"
-                          class="px-2 py-1 rounded-md transition-colors ${st === 2 ? 'bg-emerald-600 text-white shadow-2xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}">
+                          class="px-2 py-1 rounded-md transition-colors ${st === 2 ? `${acc.barBg} text-white shadow-2xs` : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}">
                           100%
                         </button>
                       </div>
 
                       <div class="w-16 text-right font-mono text-xs tabular-nums">
-                        <span class="${st === 2 ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : st === 1 ? 'text-amber-600 dark:text-amber-400 font-semibold' : 'text-slate-400'}">
+                        <span class="${st === 2 ? `${acc.text} font-semibold` : st === 1 ? 'text-amber-600 dark:text-amber-400 font-semibold' : 'text-slate-400'}">
                           ${earned > 0 ? `+${earned.toFixed(1)}` : t.weight.toFixed(1)}
                         </span>
                         <span class="text-slate-400 text-[10px]">б.</span>
@@ -1143,11 +1437,12 @@
 
     // Предпросмотр перевода первичного/вторичного балла в форме пробника
     function updateMockScorePreview() {
+      const cfg = getActiveConfig();
       const type = document.getElementById('mock-score-type').value;
       const input = document.getElementById('mock-score-value');
       const preview = document.getElementById('mock-converted-preview');
 
-      input.max = type === 'primary' ? 57 : 100;
+      input.max = type === 'primary' ? cfg.maxPrimary : 100;
       const val = Number(input.value);
 
       if (!input.value || isNaN(val)) {
@@ -1161,13 +1456,16 @@
       } else {
         const clamped = Math.max(0, Math.min(100, Math.round(val)));
         const prim = secondaryToPrimaryApprox(clamped);
-        preview.textContent = `${clamped} / 100 (~${prim}/57 перв.)`;
+        preview.textContent = `${clamped} / 100 (~${prim}/${cfg.maxPrimary} перв.)`;
       }
     }
 
     // Добавление пробного экзамена
     function addMockExam(e) {
       e.preventDefault();
+      const cfg = getActiveConfig();
+      const subjState = getActiveSubjectState();
+
       const date = document.getElementById('mock-date').value;
       const source = document.getElementById('mock-source').value.trim();
       const type = document.getElementById('mock-score-type').value;
@@ -1178,14 +1476,14 @@
 
       let primary, secondary;
       if (type === 'primary') {
-        primary = Math.max(0, Math.min(57, Math.round(rawVal)));
+        primary = Math.max(0, Math.min(cfg.maxPrimary, Math.round(rawVal)));
         secondary = primaryToSecondary(primary);
       } else {
         secondary = Math.max(0, Math.min(100, Math.round(rawVal)));
         primary = secondaryToPrimaryApprox(secondary);
       }
 
-      state.mocks.push({
+      subjState.mocks.push({
         id: 'mock-' + Date.now(),
         date,
         source,
@@ -1203,12 +1501,13 @@
       updateMockScorePreview();
 
       updateAllUI();
-      showToast(`Пробник добавлен: ${secondary} баллов`);
+      showToast(`Пробник (${cfg.name}) добавлен: ${secondary} баллов`);
     }
 
     // Удаление пробника
     function deleteMockExam(id) {
-      state.mocks = state.mocks.filter(m => m.id !== id);
+      const subjState = getActiveSubjectState();
+      subjState.mocks = subjState.mocks.filter(m => m.id !== id);
       saveState();
       updateAllUI();
       showToast('Запись о пробнике удалена');
@@ -1216,7 +1515,11 @@
 
     // Отрисовка раздела пробников (график + список)
     function renderMocksSection() {
-      document.getElementById('mocks-count-badge').textContent = state.mocks.length;
+      const cfg = getActiveConfig();
+      const acc = cfg.accent;
+      const subjState = getActiveSubjectState();
+
+      document.getElementById('mocks-count-badge').textContent = subjState.mocks.length;
       const metrics = calculateMetrics();
       document.getElementById('chart-legend-pred').textContent = metrics.predictedScore.toFixed(1);
 
@@ -1225,24 +1528,24 @@
       const listContainer = document.getElementById('mock-list-container');
       const avgBadge = document.getElementById('mock-avg-badge');
 
-      if (state.mocks.length === 0) {
+      if (subjState.mocks.length === 0) {
         avgBadge.textContent = 'Средний балл: —';
         listContainer.innerHTML = `
           <div class="p-8 text-center text-xs text-slate-500 dark:text-slate-400">
-            Пока нет сохранённых пробников. Добавьте первый результат слева, чтобы отслеживать динамику.
+            Пока нет сохранённых пробников по предмету «${cfg.name}». Добавьте первый результат слева, чтобы отслеживать динамику.
           </div>
         `;
         return;
       }
 
-      const sortedDesc = [...state.mocks].sort((a, b) => b.date.localeCompare(a.date));
-      const avg = (state.mocks.reduce((acc, m) => acc + m.secondary, 0) / state.mocks.length).toFixed(1);
+      const sortedDesc = [...subjState.mocks].sort((a, b) => b.date.localeCompare(a.date));
+      const avg = (subjState.mocks.reduce((sum, m) => sum + m.secondary, 0) / subjState.mocks.length).toFixed(1);
       avgBadge.textContent = `Средний балл: ${avg}`;
 
       listContainer.innerHTML = sortedDesc.map(m => {
         const formattedDate = m.date.split('-').reverse().join('.');
         const scoreColor = m.secondary >= 80
-          ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200/70 dark:border-emerald-800/50'
+          ? acc.pillBg
           : m.secondary >= 60
           ? 'text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700'
           : 'text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/50 border-amber-200/70 dark:border-amber-800/40';
@@ -1261,7 +1564,7 @@
                 <span class="inline-block px-2.5 py-0.5 rounded-md border font-mono text-sm font-bold tabular-nums ${scoreColor}">
                   ${m.secondary} б.
                 </span>
-                <div class="text-[11px] font-mono text-slate-400 mt-0.5">${m.primary} / 57 перв.</div>
+                <div class="text-[11px] font-mono text-slate-400 mt-0.5">${m.primary} / ${cfg.maxPrimary} перв.</div>
               </div>
               <button onclick="deleteMockExam('${m.id}')" title="Удалить пробник" class="p-1.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1276,15 +1579,17 @@
 
     // Построение минималистичного SVG-графика прогресса по пробникам
     function renderMockChart() {
+      const cfg = getActiveConfig();
+      const subjState = getActiveSubjectState();
       const container = document.getElementById('mock-chart-container');
-      const sortedAsc = [...state.mocks].sort((a, b) => a.date.localeCompare(b.date));
+      const sortedAsc = [...subjState.mocks].sort((a, b) => a.date.localeCompare(b.date));
       const metrics = calculateMetrics();
       const predScore = metrics.predictedScore;
 
       const isDark = state.theme === 'dark';
       const gridColor = isDark ? '#1E293B' : '#E2E8F0';
       const textColor = isDark ? '#94A3B8' : '#64748B';
-      const lineColor = '#059669';
+      const lineColor = cfg.accent.hex;
       const dotFill = isDark ? '#0F172A' : '#FFFFFF';
 
       const width = 720;
@@ -1362,16 +1667,18 @@
       `;
     }
 
-    // Фича: Случайная тема на повторение
+    // Фича: Случайная тема на повторение по активному предмету
     function pickRandomReviewTopic() {
+      const cfg = getActiveConfig();
+      const subjState = getActiveSubjectState();
       const reviewAndMastered = [];
       const allTopics = [];
 
-      CODIFIER_DATA.forEach(sec => {
+      cfg.codifier.forEach(sec => {
         sec.topics.forEach(t => {
           const item = { ...t, secTitle: `${sec.code}. ${sec.title}` };
           allTopics.push(item);
-          const st = state.topicStatuses[t.id] || 0;
+          const st = subjState.topicStatuses[t.id] || 0;
           if (st === 1 || st === 2) {
             reviewAndMastered.push(item);
           }
@@ -1380,7 +1687,7 @@
 
       const pool = reviewAndMastered.length > 0 ? reviewAndMastered : allTopics;
       const chosen = pool[Math.floor(Math.random() * pool.length)];
-      const st = state.topicStatuses[chosen.id] || 0;
+      const st = subjState.topicStatuses[chosen.id] || 0;
 
       document.getElementById('random-topic-section').textContent = chosen.secTitle;
       document.getElementById('random-topic-title').textContent = `${chosen.code} ${chosen.title}`;
@@ -1412,41 +1719,44 @@
     }
 
     function editTargetScore() {
-      document.getElementById('target-input').value = state.targetScore;
+      const subjState = getActiveSubjectState();
+      document.getElementById('target-input').value = subjState.targetScore;
       openModal('target-modal');
     }
 
     function saveTargetScore() {
+      const cfg = getActiveConfig();
+      const subjState = getActiveSubjectState();
       const val = Number(document.getElementById('target-input').value);
       if (isNaN(val) || val < 36 || val > 100) {
         showToast('Укажите балл от 36 до 100', 'error');
         return;
       }
-      state.targetScore = Math.round(val);
+      subjState.targetScore = Math.round(val);
       saveState();
       updateDashboard();
       closeModal('target-modal');
-      showToast(`Целевой балл обновлён: ${state.targetScore}`);
+      showToast(`Целевой балл (${cfg.name}) обновлён: ${subjState.targetScore}`);
     }
 
     function openDataModal() {
       openModal('data-modal');
     }
 
-    // Экспорт данных в JSON
+    // Экспорт данных обоих предметов в JSON
     function exportData() {
       const dataStr = JSON.stringify(state, null, 2);
       const blob = new Blob([dataStr], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `bio-ege-backup-${getTodayStr()}.json`;
+      a.download = `ege-bio-chem-backup-${getTodayStr()}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Резервная копия скачана');
+      showToast('Резервная копия (Биология + Химия) скачана');
     }
 
-    // Импорт данных из JSON
+    // Импорт данных из JSON (поддерживает и формат v2, и старый формат v1 только по биологии)
     function importData(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -1455,12 +1765,44 @@
         try {
           const imported = JSON.parse(e.target.result);
           if (!imported || typeof imported !== 'object') throw new Error('Invalid JSON');
-          state = {
-            ...structuredClone(defaultState),
-            ...imported
-          };
+
+          if (imported.subjects && typeof imported.subjects === 'object') {
+            // Новый формат v2 (Биология + Химия)
+            state = {
+              ...structuredClone(defaultState),
+              ...imported,
+              activeSubject: SUBJECTS_CONFIG[imported.activeSubject] ? imported.activeSubject : 'biology',
+              subjects: {
+                biology: {
+                  ...createDefaultSubjectState(),
+                  ...(imported.subjects.biology || {})
+                },
+                chemistry: {
+                  ...createDefaultSubjectState(),
+                  ...(imported.subjects.chemistry || {})
+                }
+              }
+            };
+          } else if (imported.topicStatuses || imported.mocks) {
+            // Обратная совместимость со старыми файлами v1 (только Биология)
+            const nextState = structuredClone(defaultState);
+            nextState.subjects.biology = {
+              topicStatuses: imported.topicStatuses || {},
+              targetScore: typeof imported.targetScore === 'number' ? imported.targetScore : 85,
+              mocks: Array.isArray(imported.mocks) ? imported.mocks : [],
+              collapsedSections: imported.collapsedSections || {}
+            };
+            nextState.activeDates = Array.isArray(imported.activeDates) ? imported.activeDates : [];
+            nextState.bestStreak = typeof imported.bestStreak === 'number' ? imported.bestStreak : 0;
+            nextState.theme = imported.theme === 'dark' ? 'dark' : 'light';
+            state = nextState;
+          } else {
+            throw new Error('Unknown backup structure');
+          }
+
           saveState();
           applyTheme();
+          applySubjectThemeAndLabels();
           updateAllUI();
           closeModal('data-modal');
           showToast('Прогресс успешно восстановлен');
@@ -1487,9 +1829,12 @@
       } else {
         clearTimeout(resetConfirmTimeout);
         const keepTheme = state.theme;
+        const keepSubject = state.activeSubject;
         state = structuredClone(defaultState);
         state.theme = keepTheme;
+        state.activeSubject = keepSubject;
         saveState();
+        applySubjectThemeAndLabels();
         updateAllUI();
         closeModal('data-modal');
         btn.dataset.armed = 'false';
@@ -1515,6 +1860,7 @@
     // Инициализация при загрузке
     window.addEventListener('DOMContentLoaded', () => {
       applyTheme();
+      applySubjectThemeAndLabels();
       document.getElementById('mock-date').value = getTodayStr();
       updateAllUI();
     });
